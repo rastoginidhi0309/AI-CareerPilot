@@ -1,0 +1,5117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CareerPilot AI</title>
+    <meta
+      name="claude:search"
+      content="A clickable prototype of CareerPilot AI, an AI career platform that blends an online learning site with a SaaS dashboard. Ten pages — landing, dashboard, resume studio, job explorer, AI chat assistant, skills center, career roadmap, interview practice lab, portfolio builder, settings, plus login and signup forms with live validation — each sit on their own illustrated educational background. Supports light and dark mode and works on phones."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --brand: #4f46e5;
+        --brand2: #7c3aed;
+        --acc: #0ea5b7;
+        --ok: #16a34a;
+        --warn: #d97706;
+        --ink: light-dark(#0f172a, #e7ebf7);
+        --muted: light-dark(#526077, #9ba6c3);
+        --card: light-dark(rgba(255, 255, 255, 0.93), rgba(19, 24, 43, 0.9));
+        --card2: light-dark(#f4f6fc, #1b2140);
+        --line: light-dark(#e2e7f2, #2b3354);
+        --shadow:
+          0 1px 2px rgb(15 23 42/0.05), 0 10px 30px -12px rgb(15 23 42/0.18);
+        --r: 18px;
+        --head: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          16px/1.55 Inter,
+          system-ui,
+          "Segoe UI",
+          sans-serif;
+        overflow-x: clip;
+        background: light-dark(#f4f6fb, #0b0f1e);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--head);
+        line-height: 1.12;
+        margin: 0 0 0.4em;
+        letter-spacing: -0.015em;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+      }
+      h3 {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 1em;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #818cf8;
+        outline-offset: 2px;
+        border-radius: 8px;
+      }
+      html.big {
+        font-size: 18px;
+      }
+      html.big body {
+        font-size: 18px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      html.calm *,
+      html.calm *::before {
+        animation: none !important;
+        transition: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="s-cap" viewBox="0 0 24 24">
+          <path d="M2 9l10-5 10 5-10 5z" />
+          <path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6" />
+        </symbol>
+        <symbol id="s-book" viewBox="0 0 24 24">
+          <path
+            d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h7"
+          />
+        </symbol>
+        <symbol id="s-pencil" viewBox="0 0 24 24">
+          <path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" />
+        </symbol>
+        <symbol id="s-bulb" viewBox="0 0 24 24">
+          <path
+            d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0012 3z"
+          />
+        </symbol>
+        <symbol id="s-atom" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="1.5" />
+          <ellipse cx="12" cy="12" rx="10" ry="4" />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="10"
+            ry="4"
+            transform="rotate(60 12 12)"
+          />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="10"
+            ry="4"
+            transform="rotate(120 12 12)"
+          />
+        </symbol>
+        <symbol id="s-brief" viewBox="0 0 24 24">
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18" />
+        </symbol>
+        <symbol id="s-mic" viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8" />
+        </symbol>
+        <symbol id="s-bubble" viewBox="0 0 24 24">
+          <path d="M4 5h16v11H9l-5 4z" />
+        </symbol>
+        <symbol id="s-doc" viewBox="0 0 24 24">
+          <path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7" />
+        </symbol>
+        <symbol id="s-flag" viewBox="0 0 24 24">
+          <path d="M5 21V4h12l-2 4 2 4H5" />
+        </symbol>
+        <symbol id="s-frame" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 16l5-5 4 4 3-3 6 6" />
+          <circle cx="16" cy="8" r="1.5" />
+        </symbol>
+        <symbol id="s-chart" viewBox="0 0 24 24">
+          <path d="M4 20V10M10 20V4M16 20v-7M2 20h20" />
+        </symbol>
+        <symbol id="s-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </symbol>
+        <symbol id="s-gear" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"
+          />
+        </symbol>
+        <symbol id="s-logo" viewBox="0 0 32 32">
+          <path d="M4 18L28 5l-9 23-4-9z" fill="currentColor" stroke="none" />
+          <path
+            d="M15 19l13-14"
+            stroke="#fff"
+            stroke-width="1.6"
+            fill="none"
+            opacity=".7"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <style>
+      /* ===== App shell ===== */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px clamp(14px, 3vw, 28px);
+        background: light-dark(
+          rgba(255, 255, 255, 0.82),
+          rgba(11, 15, 30, 0.82)
+        );
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        font: 800 19px var(--head);
+        letter-spacing: -0.02em;
+      }
+      .logo svg {
+        width: 30px;
+        height: 30px;
+        color: var(--brand);
+        background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+        border-radius: 9px;
+        padding: 4px;
+      }
+      .logo b {
+        color: var(--brand);
+      }
+      .tnav {
+        display: flex;
+        gap: 4px;
+        margin-left: auto;
+      }
+      .tnav a {
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .tnav a:hover {
+        background: var(--card2);
+        color: var(--ink);
+      }
+      .ibtn {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .ibtn:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+      }
+      .ibtn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .ava {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--brand), var(--brand2));
+        color: #fff;
+        font: 700 14px var(--head);
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        min-height: calc(100vh - 65px);
+      }
+      .side {
+        position: sticky;
+        top: 65px;
+        align-self: start;
+        height: calc(100vh - 65px);
+        padding: 18px 12px;
+        border-right: 1px solid var(--line);
+        background: light-dark(
+          rgba(255, 255, 255, 0.75),
+          rgba(13, 17, 33, 0.85)
+        );
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow: auto;
+      }
+      .side a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+        transition: 0.18s;
+        min-height: 44px;
+      }
+      .side a svg {
+        width: 19px;
+        height: 19px;
+        flex: none;
+      }
+      .side a:hover {
+        background: var(--card2);
+        color: var(--ink);
+      }
+      .side a[aria-current="page"] {
+        background: linear-gradient(135deg, var(--brand), var(--brand2));
+        color: #fff;
+        box-shadow: 0 8px 20px -8px rgb(79 70 229/0.6);
+      }
+      .side .sep {
+        margin: 12px 12px 6px;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .side .pro {
+        margin-top: auto;
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--card2);
+        font-size: 14px;
+      }
+      body.authed .tnav .gst,
+      body:not(.authed) .tnav .usr,
+      body:not(.authed) #topAva {
+        display: none;
+      }
+      body.home .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      body.home .side {
+        display: none;
+      }
+      body:not(.home) .tnav {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .side {
+          position: sticky;
+          top: 65px;
+          z-index: 15;
+          height: auto;
+          flex-direction: row;
+          overflow-x: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 8px;
+        }
+        .side a {
+          flex: none;
+          padding: 8px 12px;
+        }
+        .side .sep,
+        .side .pro {
+          display: none;
+        }
+        .tnav a.hm {
+          display: none;
+        }
+      }
+      .tnav a.btn {
+        color: #fff;
+        padding: 8px 16px;
+        min-height: 40px;
+      }
+      .tnav a.btn:hover {
+        background: linear-gradient(135deg, var(--brand), var(--brand2));
+        color: #fff;
+      }
+      @media (max-width: 600px) {
+        .tnav a.hm {
+          display: none;
+        }
+        .tnav a {
+          padding: 8px 10px;
+        }
+        .logo span {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 400px) {
+        .logo span {
+          display: none;
+        }
+      }
+
+      /* ===== PageBackground (shared) ===== */
+      .view {
+        position: relative;
+        isolation: isolate;
+        display: none;
+        min-height: calc(100vh - 65px);
+        background: var(--bg);
+      }
+      .view.on {
+        display: block;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        color: var(--deco);
+      }
+      .bg svg.deco {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .bg .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.55;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 40px) clamp(16px, 3vw, 32px) 56px;
+      }
+      .ph {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px 20px;
+        margin-bottom: 24px;
+      }
+      .ph p {
+        color: var(--muted);
+        margin: 0;
+        max-width: 60ch;
+      }
+      .eye {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--brand);
+        background: light-dark(#eef0ff, #1e2250);
+        padding: 5px 11px;
+        border-radius: 99px;
+        margin-bottom: 10px;
+      }
+      .eye svg {
+        width: 15px;
+        height: 15px;
+      }
+      .sample {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        box-shadow: var(--shadow);
+        padding: 20px;
+        backdrop-filter: blur(8px);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          border-color 0.2s;
+      }
+      .card.hov:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px -16px rgb(79 70 229/0.35);
+        border-color: light-dark(#c7d2fe, #3b3f8a);
+      }
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+      .g4 {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      }
+      .g3 {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        background: linear-gradient(135deg, var(--brand), var(--brand2));
+        color: #fff;
+        box-shadow: 0 8px 22px -10px rgb(79 70 229/0.7);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+      .btn.ghost {
+        background: var(--card);
+        color: var(--ink);
+        border-color: var(--line);
+        box-shadow: none;
+      }
+      .btn.ghost:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+      }
+      .btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.18s;
+      }
+      .chip:hover {
+        border-color: var(--brand);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 13px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: var(--card2);
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 99px;
+        background: var(--card2);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--brand), var(--acc));
+        transition: width 0.5s;
+      }
+      label.f {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .in {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        padding: 11px 13px;
+        font-size: 16px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: light-dark(#fff, #0f1430);
+        transition: 0.18s;
+      }
+      .in:focus {
+        outline: none;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 4px rgb(99 102 241/0.18);
+      }
+      textarea.in {
+        resize: vertical;
+        min-height: 96px;
+      }
+      .ico {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        background: light-dark(#eef0ff, #20255a);
+        color: var(--brand);
+        flex: none;
+      }
+      .ico svg {
+        width: 22px;
+        height: 22px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .kpi b {
+        display: block;
+        font: 800 30px var(--head);
+        letter-spacing: -0.02em;
+        margin-top: 8px;
+      }
+      .kpi small {
+        font-size: 13px;
+        color: var(--ok);
+        font-weight: 600;
+      }
+    </style>
+
+    <header class="top">
+      <a class="logo" href="#home" aria-label="CareerPilot AI home"
+        ><svg><use href="#s-logo" /></svg><span>CareerPilot <b>AI</b></span></a
+      >
+      <nav class="tnav" aria-label="Site">
+        <a class="hm" href="#features">Features</a
+        ><a class="hm" href="#how">How it works</a
+        ><a class="btn usr" href="#dashboard">Open app</a
+        ><a class="gst" href="#login">Log in</a
+        ><a class="btn gst" href="#signup">Sign up</a>
+      </nav>
+      <div class="row" style="margin-left: auto; gap: 10px">
+        <button
+          class="ibtn"
+          id="themeBtn"
+          aria-label="Switch light or dark mode"
+        >
+          <i data-lucide="moon"></i>
+        </button>
+        <span class="ava" id="topAva" title="" aria-label="Account"></span>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="side" aria-label="App">
+        <div class="sep">Workspace</div>
+        <a href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="#careerbot"><i data-lucide="sparkles"></i>CareerBot</a>
+        <a href="#roadmap"><i data-lucide="route"></i>Career Roadmap</a>
+        <div class="sep">Build</div>
+        <a href="#resume"><i data-lucide="file-text"></i>Resume Studio</a>
+        <a href="#portfolio"><i data-lucide="palette"></i>Portfolio Builder</a>
+        <div class="sep">Grow</div>
+        <a href="#skills"><i data-lucide="graduation-cap"></i>Skills Center</a>
+        <a href="#interview"><i data-lucide="mic"></i>Interview Lab</a>
+        <a href="#jobs"><i data-lucide="briefcase"></i>Job Explorer</a>
+        <div class="sep">Account</div>
+        <a href="#preferences"><i data-lucide="settings"></i>Settings</a>
+        <a href="#login" id="logout"><i data-lucide="log-out"></i>Log out</a>
+        <div class="pro">
+          <b>Weekly goal</b>
+          <div class="bar" style="margin: 8px 0">
+            <i style="width: 64%"></i>
+          </div>
+          <span class="muted">6.4 of 10 learning hours</span>
+        </div>
+      </aside>
+      <main>
+        <!-- ============ 1. LANDING ============ -->
+        <style>
+          #v-home {
+            --bg: linear-gradient(
+              135deg,
+              light-dark(#2f54eb, #0c1340) 0%,
+              light-dark(#5b3df0, #241154) 55%,
+              light-dark(#8b5cf6, #3b1670) 100%
+            );
+            --deco: rgba(255, 255, 255, 0.22);
+            color: #fff;
+          }
+          #v-home .float use {
+            animation: fl 9s ease-in-out infinite;
+          }
+          #v-home .float use:nth-child(2n) {
+            animation-duration: 12s;
+            animation-delay: -3s;
+          }
+          @keyframes fl {
+            50% {
+              transform: translateY(-10px);
+            }
+          }
+          .hero {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+            padding-top: clamp(28px, 6vw, 70px);
+          }
+          .hero p.lead {
+            font-size: clamp(17px, 1.6vw, 19px);
+            opacity: 0.92;
+            max-width: 52ch;
+          }
+          .hero .btn {
+            background: #fff;
+            color: #3730a3;
+            box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+          }
+          .hero .btn.ghost {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.4);
+          }
+          .ticks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-top: 22px;
+            padding: 0;
+            list-style: none;
+            font-size: 15px;
+            opacity: 0.95;
+          }
+          .ticks li {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+          }
+          .ticks svg {
+            width: 17px;
+            height: 17px;
+          }
+          .stack {
+            position: relative;
+            min-height: 400px;
+          }
+          .stack .card {
+            position: absolute;
+            color: var(--ink);
+          }
+          .s1 {
+            inset: 20px 40px auto 0;
+          }
+          .s2 {
+            right: 0;
+            top: 180px;
+            width: 64%;
+          }
+          .s3 {
+            left: 6%;
+            top: 270px;
+            width: 52%;
+          }
+          .ring {
+            --p: 78;
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(
+              var(--brand) calc(var(--p) * 1%),
+              var(--card2) 0
+            );
+            flex: none;
+          }
+          .ring b {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--card);
+            display: grid;
+            place-items: center;
+            font: 800 20px var(--head);
+          }
+          .lsec {
+            margin-top: clamp(48px, 8vw, 90px);
+          }
+          .lsec > h2 {
+            color: #fff;
+          }
+          .lsec > p {
+            opacity: 0.88;
+            max-width: 60ch;
+          }
+          .mod {
+            color: var(--ink);
+            text-decoration: none;
+            display: block;
+          }
+          .mod h3 {
+            margin: 14px 0 6px;
+          }
+          .mod p {
+            color: var(--muted);
+            font-size: 15px;
+            margin: 0;
+          }
+          .steps {
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 240px), 1fr)
+            );
+            gap: 18px;
+            counter-reset: s;
+          }
+          .steps .card {
+            color: var(--ink);
+          }
+          .steps .n {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--brand), var(--brand2));
+            color: #fff;
+            font: 700 16px var(--head);
+            margin-bottom: 12px;
+          }
+          .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(24px, 4vw, 40px);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+          }
+          .cta h2 {
+            margin: 0;
+            color: #fff;
+          }
+          footer.ft {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+            justify-content: space-between;
+            margin-top: 48px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+            opacity: 0.85;
+          }
+          footer.ft nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+          }
+          footer.ft a {
+            text-decoration: none;
+          }
+          @media (max-width: 860px) {
+            .hero {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .stack {
+              min-height: 380px;
+            }
+          }
+          @media (max-width: 480px) {
+            .s1 {
+              right: 0;
+            }
+            .s2 {
+              width: 80%;
+            }
+            .s3 {
+              width: 70%;
+              top: 300px;
+            }
+          }
+        </style>
+        <section class="view" id="v-home" data-page="home">
+          <div class="bg" aria-hidden="true">
+            <div
+              class="blob"
+              style="
+                width: 420px;
+                height: 420px;
+                background: #60a5fa;
+                left: -120px;
+                top: -80px;
+              "
+            ></div>
+            <div
+              class="blob"
+              style="
+                width: 380px;
+                height: 380px;
+                background: #c084fc;
+                right: -80px;
+                top: 40%;
+              "
+            ></div>
+            <svg
+              class="deco float"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-cap" x="60" y="110" width="70" height="70" />
+              <use href="#s-book" x="1060" y="80" width="64" height="64" />
+              <use href="#s-atom" x="1100" y="520" width="70" height="70" />
+              <use href="#s-pencil" x="40" y="620" width="56" height="56" />
+              <use href="#s-bulb" x="560" y="40" width="48" height="48" />
+              <use href="#s-book" x="300" y="790" width="54" height="54" />
+              <use href="#s-cap" x="880" y="800" width="60" height="60" />
+              <use href="#s-target" x="20" y="380" width="44" height="44" />
+              <circle cx="980" cy="300" r="120" stroke-dasharray="2 10" />
+              <circle cx="220" cy="520" r="80" stroke-dasharray="2 10" />
+              <path
+                d="M0 860 Q300 760 600 840 T1200 800"
+                stroke-dasharray="4 8"
+              />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="hero">
+              <div>
+                <span
+                  class="eye"
+                  style="background: rgba(255, 255, 255, 0.16); color: #fff"
+                  ><i data-lucide="sparkles"></i>AI career platform for students
+                  and early professionals</span
+                >
+                <h1>
+                  Learn the skills, land the role — with an AI co‑pilot beside
+                  you.
+                </h1>
+                <p class="lead">
+                  CareerPilot AI turns your goals into a weekly plan: courses to
+                  take, a resume that passes screening, interview practice with
+                  feedback, and jobs that match what you can already do.
+                </p>
+                <div class="row" style="flex-wrap: wrap">
+                  <a class="btn" href="#signup"
+                    >Start your plan <i data-lucide="arrow-right"></i></a
+                  ><a class="btn ghost" href="#careerbot"
+                    ><i data-lucide="message-circle"></i>Ask CareerBot</a
+                  >
+                </div>
+                <ul class="ticks">
+                  <li><i data-lucide="check-circle-2"></i>Personal roadmap</li>
+                  <li><i data-lucide="check-circle-2"></i>ATS resume check</li>
+                  <li><i data-lucide="check-circle-2"></i>Mock interviews</li>
+                </ul>
+              </div>
+              <div class="stack" aria-hidden="true">
+                <div class="card s1">
+                  <div class="row">
+                    <div class="ring"><b>78%</b></div>
+                    <div>
+                      <h3 style="margin: 0">Profile strength</h3>
+                      <p class="muted" style="margin: 4px 0 0; font-size: 14px">
+                        Add 2 projects to reach 90%
+                      </p>
+                    </div>
+                  </div>
+                  <div style="margin-top: 16px; display: grid; gap: 10px">
+                    <div>
+                      <div
+                        class="row"
+                        style="justify-content: space-between; font-size: 14px"
+                      >
+                        <span>React</span><span class="muted">72%</span>
+                      </div>
+                      <div class="bar"><i style="width: 72%"></i></div>
+                    </div>
+                    <div>
+                      <div
+                        class="row"
+                        style="justify-content: space-between; font-size: 14px"
+                      >
+                        <span>SQL</span><span class="muted">55%</span>
+                      </div>
+                      <div class="bar"><i style="width: 55%"></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card s2">
+                  <div class="row">
+                    <div class="ico"><i data-lucide="briefcase"></i></div>
+                    <div>
+                      <b>Frontend Intern</b>
+                      <div class="muted" style="font-size: 14px">
+                        Bengaluru · 92% match
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card s3">
+                  <div class="row">
+                    <div
+                      class="ico"
+                      style="
+                        color: var(--ok);
+                        background: light-dark(#dcfce7, #12301f);
+                      "
+                    >
+                      <i data-lucide="flag"></i>
+                    </div>
+                    <div>
+                      <b>Next milestone</b>
+                      <div class="muted" style="font-size: 14px">
+                        Ship a portfolio project
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lsec" id="features">
+              <h2>Everything your career needs, in one place</h2>
+              <p>
+                Eight connected modules share one profile, so progress in one
+                shows up everywhere else.
+              </p>
+              <div class="grid g4" id="modGrid"></div>
+            </div>
+
+            <div class="lsec" id="how">
+              <h2>How it works</h2>
+              <p>Three steps, repeated every week.</p>
+              <div class="steps">
+                <div class="card">
+                  <div class="n">1</div>
+                  <h3>Tell us where you're headed</h3>
+                  <p class="muted" style="margin: 0">
+                    Pick a target role and share your resume. CareerPilot maps
+                    the gap between today and that role.
+                  </p>
+                </div>
+                <div class="card">
+                  <div class="n">2</div>
+                  <h3>Follow your AI plan</h3>
+                  <p class="muted" style="margin: 0">
+                    Get a roadmap of milestones and short lessons sized to the
+                    hours you actually have.
+                  </p>
+                </div>
+                <div class="card">
+                  <div class="n">3</div>
+                  <h3>Practise and apply</h3>
+                  <p class="muted" style="margin: 0">
+                    Rehearse interviews, polish your portfolio and apply to
+                    roles ranked by fit.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lsec cta">
+              <div>
+                <h2>Ready to plan your next move?</h2>
+                <p style="margin: 6px 0 0; opacity: 0.9">
+                  Set up your profile in about five minutes.
+                </p>
+              </div>
+              <a
+                class="btn"
+                href="#dashboard"
+                style="background: #fff; color: #3730a3"
+                >Open the dashboard <i data-lucide="arrow-right"></i
+              ></a>
+            </div>
+            <footer class="ft">
+              <span>© 2026 CareerPilot AI</span>
+              <nav>
+                <a href="#skills">Courses</a><a href="#jobs">Jobs</a
+                ><a href="#careerbot">CareerBot</a
+                ><a href="#preferences">Settings</a>
+              </nav>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 2. DASHBOARD ============ -->
+        <style>
+          #v-dashboard {
+            --bg: linear-gradient(
+              180deg,
+              light-dark(#eef5ff, #0b1426),
+              light-dark(#e3eefe, #0d1830)
+            );
+            --deco: light-dark(
+              rgba(37, 99, 235, 0.14),
+              rgba(96, 165, 250, 0.12)
+            );
+          }
+          .dgrid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 18px;
+            margin-top: 18px;
+          }
+          .chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 190px;
+            padding-top: 10px;
+          }
+          .chart div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            height: 100%;
+            justify-content: flex-end;
+            font-size: 13px;
+            color: var(--muted);
+          }
+          .chart span {
+            width: 100%;
+            max-width: 44px;
+            border-radius: 10px 10px 4px 4px;
+            background: linear-gradient(180deg, #818cf8, var(--brand));
+            transition: 0.2s;
+          }
+          .chart div:hover span {
+            filter: brightness(1.15);
+          }
+          .list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+          }
+          .list li {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            border-radius: 14px;
+            background: var(--card2);
+          }
+          .list li .ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+          }
+          .list li .ico svg {
+            width: 18px;
+            height: 18px;
+          }
+          @media (max-width: 860px) {
+            .dgrid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+        <section class="view" id="v-dashboard" data-page="dashboard">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <defs>
+                <pattern
+                  id="pg"
+                  width="40"
+                  height="40"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M40 0H0V40" stroke-width=".6" />
+                </pattern>
+              </defs>
+              <rect
+                width="1200"
+                height="900"
+                fill="url(#pg)"
+                stroke="none"
+                opacity=".7"
+              />
+              <polygon
+                points="1080,60 1140,95 1140,165 1080,200 1020,165 1020,95"
+              />
+              <polygon
+                points="1120,230 1150,248 1150,284 1120,302 1090,284 1090,248"
+              />
+              <use href="#s-chart" x="1040" y="740" width="90" height="90" />
+              <use href="#s-cap" x="40" y="760" width="70" height="70" />
+              <circle cx="80" cy="120" r="50" stroke-dasharray="3 6" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span class="eye"
+                  ><i data-lucide="sun"></i><span id="dDate"></span
+                ></span>
+                <h2 id="dGreet">Welcome</h2>
+                <p id="dSub"></p>
+                <p style="margin-top: 8px">
+                  <a
+                    class="chip"
+                    href="#preferences"
+                    style="text-decoration: none"
+                    ><i data-lucide="target" style="width: 15px"></i
+                    ><span id="dRole"></span> · Change</a
+                  >
+                </p>
+              </div>
+              <a class="btn" href="#roadmap"
+                ><i data-lucide="route"></i>View roadmap</a
+              >
+            </div>
+            <p class="sample">Sample data shown for this prototype.</p>
+            <div class="grid g4" id="kpis"></div>
+            <div class="dgrid">
+              <div class="card">
+                <div class="row" style="justify-content: space-between">
+                  <h3 style="margin: 0">Learning hours this week</h3>
+                  <span class="tag">6.4 h total</span>
+                </div>
+                <div class="chart" id="hours"></div>
+              </div>
+              <div class="card">
+                <h3>Profile strength</h3>
+                <div class="row">
+                  <div class="ring" style="--p: 78"><b>78%</b></div>
+                  <ul
+                    class="list"
+                    style="flex: 1; font-size: 14px"
+                    id="checks"
+                  ></ul>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row" style="justify-content: space-between">
+                  <h3 style="margin: 0">Recommended jobs</h3>
+                  <a href="#jobs" class="muted" style="font-size: 14px"
+                    >See all</a
+                  >
+                </div>
+                <ul class="list" style="margin-top: 14px" id="dJobs"></ul>
+              </div>
+              <div class="card">
+                <h3>Coming up</h3>
+                <ul class="list" id="upcoming"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 3. RESUME STUDIO ============ -->
+        <style>
+          #v-resume {
+            --bg:
+              repeating-linear-gradient(
+                180deg,
+                transparent 0 31px,
+                light-dark(rgba(120, 100, 60, 0.07), rgba(255, 240, 200, 0.04))
+                  31px 32px
+              ),
+              linear-gradient(
+                180deg,
+                light-dark(#fdfbf6, #16140f),
+                light-dark(#f7f1e3, #1c1912)
+              );
+            --deco: light-dark(
+              rgba(146, 112, 52, 0.2),
+              rgba(230, 200, 140, 0.12)
+            );
+          }
+          #v-resume .bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: clamp(30px, 6vw, 80px);
+            border-left: 2px solid
+              light-dark(rgba(220, 80, 80, 0.14), rgba(220, 120, 120, 0.1));
+          }
+          .rgrid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 22px;
+            align-items: start;
+          }
+          .paper {
+            background: light-dark(#fff, #fbfaf6);
+            color: #1f2433;
+            border-radius: 6px;
+            padding: clamp(22px, 4vw, 44px);
+            box-shadow:
+              0 30px 60px -30px rgba(60, 40, 10, 0.35),
+              0 2px 6px rgba(60, 40, 10, 0.08);
+            font-size: 14px;
+            position: sticky;
+            top: 90px;
+          }
+          .paper h1 {
+            font-size: 28px;
+            margin: 0;
+            color: #111;
+          }
+          .paper .hd {
+            color: var(--pa, #4f46e5);
+            font-weight: 600;
+            margin: 2px 0 4px;
+          }
+          .paper h4 {
+            font: 700 13px var(--head);
+            color: var(--pa, #4f46e5);
+            border-bottom: 1px solid #e7e3d8;
+            padding-bottom: 4px;
+            margin: 18px 0 8px;
+            letter-spacing: 0.02em;
+          }
+          .paper .sk {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+          }
+          .paper .sk span {
+            background: #f2f0ea;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 13px;
+          }
+          .paper.t-classic {
+            font-family: Georgia, serif;
+          }
+          .paper.t-classic h1 {
+            font-family: Georgia, serif;
+          }
+          .paper.t-compact {
+            font-size: 13px;
+            padding: 24px;
+          }
+          .ats {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 16px;
+          }
+          @media (max-width: 860px) {
+            .rgrid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .paper {
+              position: static;
+            }
+          }
+        </style>
+        <section class="view" id="v-resume" data-page="resume">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-doc" x="1080" y="60" width="80" height="80" />
+              <use href="#s-pencil" x="1110" y="760" width="60" height="60" />
+              <use href="#s-doc" x="1020" y="420" width="44" height="44" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span class="eye"
+                  ><i data-lucide="file-text"></i>Resume Studio</span
+                >
+                <h2>Write a resume recruiters finish reading</h2>
+                <p>
+                  Edit on the left; the page updates as you type and the
+                  readiness score tells you what's missing.
+                </p>
+              </div>
+              <div class="chips" role="group" aria-label="Template">
+                <button class="chip" data-tpl="modern" aria-pressed="true">
+                  Modern</button
+                ><button class="chip" data-tpl="classic" aria-pressed="false">
+                  Classic</button
+                ><button class="chip" data-tpl="compact" aria-pressed="false">
+                  Compact
+                </button>
+              </div>
+            </div>
+            <div class="rgrid">
+              <form class="card" id="rForm" onsubmit="return false;">
+                <div class="ats">
+                  <div
+                    class="ring"
+                    id="atsRing"
+                    style="--p: 0; width: 70px; height: 70px"
+                  >
+                    <b
+                      id="atsVal"
+                      style="width: 54px; height: 54px; font-size: 16px"
+                      >0</b
+                    >
+                  </div>
+                  <div>
+                    <b>ATS readiness</b>
+                    <div class="muted" style="font-size: 14px" id="atsTip">
+                      —
+                    </div>
+                  </div>
+                </div>
+                <label class="f"
+                  >Full name<input class="in" id="rName" value=""
+                /></label>
+                <label class="f"
+                  >Headline<input class="in" id="rHead" value=""
+                /></label>
+                <label class="f"
+                  >Email<input class="in" id="rMail" type="email" value=""
+                /></label>
+                <label class="f"
+                  >Summary<textarea class="in" id="rSum"></textarea>
+                </label>
+                <label class="f"
+                  >Skills (comma separated)<input
+                    class="in"
+                    id="rSkills"
+                    value=""
+                /></label>
+                <label class="f"
+                  >Experience<textarea class="in" id="rExp"></textarea>
+                </label>
+                <button class="btn ghost" type="button" id="rCopy">
+                  <i data-lucide="copy"></i>Copy as plain text
+                </button>
+              </form>
+              <article
+                class="paper"
+                id="paper"
+                aria-label="Resume preview"
+              ></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 4. JOB EXPLORER ============ -->
+        <style>
+          #v-jobs {
+            --bg: linear-gradient(
+              160deg,
+              light-dark(#e8f0ff, #08152f),
+              light-dark(#d4e3ff, #0c2150) 60%,
+              light-dark(#c3d8ff, #0f2a63)
+            );
+            --deco: light-dark(
+              rgba(29, 78, 216, 0.16),
+              rgba(147, 197, 253, 0.12)
+            );
+          }
+          .jsearch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+          }
+          .jsearch .in {
+            margin: 0;
+            flex: 1 1 260px;
+          }
+          .job {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            gap: 16px;
+            align-items: center;
+          }
+          .logoTile {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font: 800 18px var(--head);
+          }
+          .match {
+            text-align: center;
+            font: 800 22px var(--head);
+            color: var(--ok);
+          }
+          .match small {
+            display: block;
+            font: 500 12px Inter;
+            color: var(--muted);
+          }
+          .save[aria-pressed="true"] {
+            color: var(--brand);
+            border-color: var(--brand);
+          }
+          .save[aria-pressed="true"] svg {
+            fill: currentColor;
+          }
+          @media (max-width: 560px) {
+            .job {
+              grid-template-columns: auto minmax(0, 1fr);
+            }
+            .job .jr {
+              grid-column: 1/-1;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            }
+          }
+        </style>
+        <section class="view" id="v-jobs" data-page="jobs">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <path
+                d="M0 900V760h60v-60h50v90h40V640h70v260M260 900V720h50v-40h60v220M420 900V600h80v300M540 900V700h40v-50h50v250M900 900V680h60v-60h40v280M1040 900V620h90v280M1150 900V740h50"
+              />
+              <g stroke-width=".8">
+                <path
+                  d="M460 620h20M460 650h20M460 680h20M1060 640h50M1060 670h50M1060 700h50"
+                />
+              </g>
+              <use href="#s-brief" x="1060" y="70" width="80" height="80" />
+              <use href="#s-target" x="60" y="80" width="60" height="60" />
+              <use href="#s-chart" x="760" y="60" width="50" height="50" />
+              <path
+                d="M700 520 L780 470 L840 500 L940 410"
+                stroke-dasharray="4 6"
+              />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span class="eye"
+                  ><i data-lucide="briefcase"></i>Job Explorer</span
+                >
+                <h2>Roles ranked by how well you fit</h2>
+                <p>
+                  Match scores compare each listing's requirements with your
+                  skills and roadmap progress.
+                </p>
+              </div>
+            </div>
+            <div class="card jsearch">
+              <input
+                class="in"
+                id="jq"
+                type="search"
+                placeholder="Search title, company or skill"
+                aria-label="Search jobs"
+              />
+              <div class="chips" id="jf"></div>
+            </div>
+            <p class="sample" id="jcount"></p>
+            <div class="grid" id="jlist"></div>
+          </div>
+        </section>
+
+        <!-- ============ 5. CAREERBOT ============ -->
+        <style>
+          #v-careerbot {
+            --bg:
+              radial-gradient(
+                1000px 600px at 80% 0%,
+                #3b1d7a 0%,
+                transparent 60%
+              ),
+              radial-gradient(
+                800px 500px at 0% 100%,
+                #1e2a78 0%,
+                transparent 60%
+              ),
+              #0a0e26;
+            --deco: rgba(167, 139, 250, 0.5);
+            --ink: #e9ebff;
+            --muted: #a7abd6;
+            --card: rgba(22, 26, 60, 0.78);
+            --card2: rgba(255, 255, 255, 0.06);
+            --line: rgba(167, 139, 250, 0.22);
+            color: var(--ink);
+          }
+          #v-careerbot .glow circle {
+            filter: drop-shadow(0 0 6px #a78bfa);
+          }
+          #v-careerbot .pt {
+            animation: tw 4s ease-in-out infinite;
+          }
+          #v-careerbot .pt:nth-child(3n) {
+            animation-delay: -2s;
+          }
+          @keyframes tw {
+            50% {
+              opacity: 0.2;
+            }
+          }
+          .chatbox {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+            height: min(68vh, 640px);
+            padding: 0;
+            overflow: hidden;
+          }
+          .msgs {
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+          }
+          .msg {
+            max-width: min(78%, 620px);
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.5;
+            font-size: 15px;
+          }
+          .msg.ai {
+            background: var(--card2);
+            border: 1px solid var(--line);
+            border-top-left-radius: 6px;
+          }
+          .msg.me {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--brand), var(--brand2));
+            color: #fff;
+            border-top-right-radius: 6px;
+          }
+          .msg ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+          }
+          .compose {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid var(--line);
+          }
+          .compose .in {
+            margin: 0;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--line);
+          }
+          .botgrid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 18px;
+          }
+          #v-careerbot .chip {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--line);
+            color: var(--ink);
+          }
+          #v-careerbot .eye {
+            background: rgba(167, 139, 250, 0.18);
+            color: #c4b5fd;
+          }
+          @media (max-width: 900px) {
+            .botgrid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+        <section class="view" id="v-careerbot" data-page="careerbot">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco glow"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <g stroke-width=".7" opacity=".55">
+                <path
+                  d="M80 140L240 90L380 200L240 300L80 140M240 90L240 300M380 200L520 120M960 100L1100 180L1040 320L900 260L960 100M900 260L1100 180M1040 320L1140 420M60 700L200 620L320 760L180 840L60 700M200 620L180 840M1000 700L1120 640L1150 800L1000 700"
+                />
+              </g>
+              <g fill="#a78bfa" stroke="none">
+                <circle cx="80" cy="140" r="4" />
+                <circle cx="240" cy="90" r="5" />
+                <circle cx="380" cy="200" r="4" />
+                <circle cx="240" cy="300" r="3" />
+                <circle cx="520" cy="120" r="3" />
+                <circle cx="960" cy="100" r="4" />
+                <circle cx="1100" cy="180" r="5" />
+                <circle cx="1040" cy="320" r="4" />
+                <circle cx="900" cy="260" r="3" />
+                <circle cx="1140" cy="420" r="3" />
+                <circle cx="60" cy="700" r="4" />
+                <circle cx="200" cy="620" r="5" />
+                <circle cx="320" cy="760" r="3" />
+                <circle cx="180" cy="840" r="4" />
+                <circle cx="1000" cy="700" r="4" />
+                <circle cx="1120" cy="640" r="3" />
+                <circle cx="1150" cy="800" r="4" />
+              </g>
+              <g fill="#c4b5fd" stroke="none">
+                <circle class="pt" cx="640" cy="60" r="1.6" />
+                <circle class="pt" cx="700" cy="820" r="1.4" />
+                <circle class="pt" cx="460" cy="460" r="1.2" />
+                <circle class="pt" cx="820" cy="380" r="1.5" />
+                <circle class="pt" cx="140" cy="440" r="1.3" />
+                <circle class="pt" cx="1180" cy="40" r="1.4" />
+                <circle class="pt" cx="580" cy="700" r="1.2" />
+                <circle class="pt" cx="760" cy="200" r="1.3" />
+              </g>
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span class="eye"><i data-lucide="sparkles"></i>CareerBot</span>
+                <h2>Your AI career mentor</h2>
+                <p>
+                  Ask about resumes, interviews, skills or salaries. Answers use
+                  your profile and roadmap.
+                </p>
+              </div>
+            </div>
+            <div class="botgrid">
+              <div class="card chatbox">
+                <div class="msgs" id="msgs" aria-live="polite"></div>
+                <form class="compose" id="chatForm">
+                  <input
+                    class="in"
+                    id="chatIn"
+                    placeholder="Ask CareerBot anything about your career…"
+                    aria-label="Message"
+                    autocomplete="off"
+                  /><button class="btn" aria-label="Send">
+                    <i data-lucide="send"></i>
+                  </button>
+                </form>
+              </div>
+              <div class="grid" style="align-content: start">
+                <div class="card">
+                  <h3>Try asking</h3>
+                  <div class="chips" id="prompts"></div>
+                </div>
+                <div class="card">
+                  <h3>Context used</h3>
+                  <ul class="list" style="font-size: 14px">
+                    <li id="botRole"></li>
+                    <li id="botStep"></li>
+                    <li>Resume score from Resume Studio</li>
+                  </ul>
+                </div>
+                <p class="sample">
+                  Replies here are scripted for the prototype; connect your AI
+                  API to make them live.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 6. SKILLS CENTER ============ -->
+        <style>
+          #v-skills {
+            --bg: linear-gradient(
+              135deg,
+              light-dark(#e3faf1, #08211c),
+              light-dark(#e2f1ff, #0a1b30)
+            );
+            --deco: light-dark(
+              rgba(5, 150, 105, 0.18),
+              rgba(52, 211, 153, 0.12)
+            );
+          }
+          .skill .top2 {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+          }
+          .skill .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--muted);
+            margin: 10px 0 14px;
+          }
+          .lvl {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 99px;
+            background: light-dark(#d1fae5, #0f3a2d);
+            color: light-dark(#047857, #6ee7b7);
+          }
+        </style>
+        <section class="view" id="v-skills" data-page="skills">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-bulb" x="1070" y="60" width="80" height="80" />
+              <use href="#s-atom" x="40" y="740" width="90" height="90" />
+              <use href="#s-book" x="1090" y="720" width="70" height="70" />
+              <use href="#s-pencil" x="30" y="90" width="56" height="56" />
+              <use href="#s-cap" x="620" y="820" width="56" height="56" />
+              <path d="M980 420c40-30 90-30 130 0M990 450c35-22 75-22 110 0" />
+              <circle cx="160" cy="430" r="60" stroke-dasharray="3 7" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span
+                  class="eye"
+                  style="
+                    background: light-dark(#d1fae5, #0f3a2d);
+                    color: light-dark(#047857, #6ee7b7);
+                  "
+                  ><i data-lucide="graduation-cap"></i>Skills Center</span
+                >
+                <h2>Learn what your target role asks for</h2>
+                <p id="skSub"></p>
+              </div>
+              <div class="chips" id="sf"></div>
+            </div>
+            <div class="grid g3" id="slist"></div>
+          </div>
+        </section>
+
+        <!-- ============ 7. CAREER ROADMAP ============ -->
+        <style>
+          #v-roadmap {
+            --bg: linear-gradient(
+              160deg,
+              light-dark(#e9f9ef, #0a1f17),
+              light-dark(#e3effd, #0b1830)
+            );
+            --deco: light-dark(
+              rgba(22, 163, 74, 0.2),
+              rgba(74, 222, 128, 0.13)
+            );
+          }
+          .tl {
+            position: relative;
+            display: grid;
+            gap: 18px;
+            padding-left: 46px;
+          }
+          .tl::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 8px;
+            bottom: 8px;
+            border-left: 3px dashed light-dark(#a7d8bd, #2b5a44);
+          }
+          .ms {
+            position: relative;
+          }
+          .ms .dot {
+            position: absolute;
+            left: -46px;
+            top: 18px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--card);
+            border: 3px solid light-dark(#cbd5e1, #334155);
+            color: var(--muted);
+          }
+          .ms .dot svg {
+            width: 18px;
+            height: 18px;
+          }
+          .ms.done .dot {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff;
+          }
+          .ms.now .dot {
+            background: var(--brand);
+            border-color: light-dark(#c7d2fe, #4338ca);
+            color: #fff;
+            box-shadow: 0 0 0 6px rgb(99 102 241/0.18);
+          }
+          .ms.now {
+            border-color: var(--brand);
+          }
+          .ms .hdr {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: center;
+          }
+          .rmgrid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 22px;
+            align-items: start;
+          }
+          @media (max-width: 900px) {
+            .rmgrid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+        <section class="view" id="v-roadmap" data-page="roadmap">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <path
+                d="M-20 820 C200 700 160 560 380 520 S700 600 820 420 S1000 160 1220 120"
+                stroke-width="2"
+                stroke-dasharray="8 10"
+              />
+              <use href="#s-flag" x="1080" y="60" width="64" height="64" />
+              <use href="#s-target" x="40" y="60" width="54" height="54" />
+              <circle cx="380" cy="520" r="8" />
+              <circle cx="820" cy="420" r="8" />
+              <circle cx="1220" cy="120" r="8" />
+              <path
+                d="M1080 820v-40m0 0c-20-20-20-40 0-60 20 20 20 40 0 60M1120 820v-30m0 0c-14-14-14-28 0-42 14 14 14 28 0 42"
+              />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span
+                  class="eye"
+                  style="
+                    background: light-dark(#dcfce7, #12301f);
+                    color: light-dark(#15803d, #86efac);
+                  "
+                  ><i data-lucide="route"></i>Career Roadmap</span
+                >
+                <h2 id="rmTitle"></h2>
+                <p id="rmSub"></p>
+              </div>
+            </div>
+            <div class="rmgrid">
+              <div class="tl" id="tl"></div>
+              <div class="grid" style="position: sticky; top: 90px">
+                <div class="card">
+                  <h3>Overall progress</h3>
+                  <b id="rmPct" style="font: 800 40px var(--head)">0%</b>
+                  <div class="bar" style="margin: 10px 0">
+                    <i
+                      id="rmBar"
+                      style="
+                        width: 0;
+                        background: linear-gradient(
+                          90deg,
+                          var(--ok),
+                          var(--acc)
+                        );
+                      "
+                    ></i>
+                  </div>
+                  <p
+                    class="muted"
+                    style="margin: 0; font-size: 14px"
+                    id="rmLeft"
+                  ></p>
+                </div>
+                <div class="card">
+                  <h3>Why this order?</h3>
+                  <p class="muted" style="font-size: 15px; margin: 0">
+                    Fundamentals come first because every later project and
+                    interview leans on them. Portfolio work starts once you can
+                    build without a tutorial.
+                  </p>
+                </div>
+                <button class="btn ghost" id="rmReset">
+                  <i data-lucide="rotate-ccw"></i>Reset progress
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 8. INTERVIEW LAB ============ -->
+        <style>
+          #v-interview {
+            --bg: linear-gradient(
+              140deg,
+              light-dark(#f1ecff, #150f33),
+              light-dark(#e4ecff, #0d1838)
+            );
+            --deco: light-dark(
+              rgba(124, 58, 237, 0.17),
+              rgba(196, 181, 253, 0.13)
+            );
+          }
+          .igrid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+          }
+          .q {
+            font: 700 clamp(20px, 2.4vw, 26px)/1.3 var(--head);
+            margin: 10px 0 18px;
+          }
+          .timer {
+            font: 700 22px var(--head);
+            font-variant-numeric: tabular-nums;
+          }
+          .rub {
+            display: grid;
+            gap: 12px;
+          }
+          .rub .row {
+            justify-content: space-between;
+            font-size: 14px;
+          }
+          @media (max-width: 860px) {
+            .igrid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+        <section class="view" id="v-interview" data-page="interview">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-mic" x="1070" y="70" width="84" height="84" />
+              <use href="#s-bubble" x="40" y="80" width="70" height="70" />
+              <use href="#s-bubble" x="1100" y="700" width="56" height="56" />
+              <path
+                d="M20 800h30l12-40 16 80 16-110 16 140 16-90 14 50 12-30h30M1000 460h20l10-26 12 52 12-70 12 90 12-56 10 30h20"
+              />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span
+                  class="eye"
+                  style="
+                    background: light-dark(#ede9fe, #2a1d5c);
+                    color: light-dark(#6d28d9, #c4b5fd);
+                  "
+                  ><i data-lucide="mic"></i>Interview Lab</span
+                >
+                <h2>Practise answers, get instant feedback</h2>
+                <p>
+                  Type your answer under a timer. Feedback checks structure,
+                  specifics and filler words.
+                </p>
+              </div>
+              <div class="chips" id="icat"></div>
+            </div>
+            <div class="igrid">
+              <div class="card">
+                <div class="row" style="justify-content: space-between">
+                  <span class="tag" id="iNum"></span>
+                  <div class="row">
+                    <span class="timer" id="tmr">02:00</span
+                    ><button class="ibtn" id="tBtn" aria-label="Start timer">
+                      <i data-lucide="play"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="q" id="qText"></p>
+                <label class="f"
+                  >Your answer<textarea
+                    class="in"
+                    id="ans"
+                    style="min-height: 170px"
+                    placeholder="Situation → Task → Action → Result"
+                  ></textarea>
+                </label>
+                <div class="row" style="flex-wrap: wrap">
+                  <button class="btn" id="fbBtn">
+                    <i data-lucide="wand-2"></i>Get feedback</button
+                  ><button class="btn ghost" id="nextQ">
+                    Next question <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="grid">
+                <div class="card">
+                  <h3>Feedback</h3>
+                  <div class="rub" id="rub">
+                    <p class="muted" style="margin: 0">
+                      Write an answer and press Get feedback.
+                    </p>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>The STAR method</h3>
+                  <ul class="list" style="font-size: 14px">
+                    <li><b>S</b>ituation — set the scene in one line</li>
+                    <li><b>T</b>ask — what you had to achieve</li>
+                    <li><b>A</b>ction — what <em>you</em> did</li>
+                    <li><b>R</b>esult — a number or outcome</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 9. PORTFOLIO BUILDER ============ -->
+        <style>
+          #v-portfolio {
+            --bg: linear-gradient(
+              150deg,
+              light-dark(#fcf8ef, #17150f),
+              light-dark(#f4f2ec, #131726) 50%,
+              light-dark(#e6efff, #0d1630)
+            );
+            --deco: light-dark(
+              rgba(30, 64, 175, 0.14),
+              rgba(147, 197, 253, 0.1)
+            );
+          }
+          .pf-hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            padding: 24px;
+            border-radius: var(--r);
+            background: linear-gradient(
+              135deg,
+              var(--pc, #4f46e5),
+              color-mix(in srgb, var(--pc, #4f46e5) 60%, #0ea5b7)
+            );
+            color: #fff;
+            margin-bottom: 18px;
+          }
+          .pf-hero .ava {
+            width: 72px;
+            height: 72px;
+            font-size: 24px;
+            background: rgba(255, 255, 255, 0.2);
+          }
+          .proj .thumb {
+            height: 130px;
+            border-radius: 12px;
+            margin: -4px -4px 14px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+          }
+          .proj .thumb svg {
+            width: 44px;
+            height: 44px;
+            opacity: 0.9;
+          }
+          .sw {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid var(--card);
+            box-shadow: 0 0 0 1px var(--line);
+            cursor: pointer;
+          }
+          .sw[aria-pressed="true"] {
+            box-shadow: 0 0 0 3px var(--ink);
+          }
+          .pgrid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 20px;
+            align-items: start;
+          }
+          @media (max-width: 900px) {
+            .pgrid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+        <section class="view" id="v-portfolio" data-page="portfolio">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-frame" x="1060" y="60" width="90" height="90" />
+              <use href="#s-pencil" x="50" y="760" width="60" height="60" />
+              <rect
+                x="40"
+                y="70"
+                width="70"
+                height="90"
+                rx="6"
+                transform="rotate(-8 75 115)"
+              />
+              <circle cx="1100" cy="760" r="46" />
+              <path d="M1040 820l60-110 60 110z" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span class="eye"
+                  ><i data-lucide="palette"></i>Portfolio Builder</span
+                >
+                <h2>Show the work behind your resume</h2>
+                <p>
+                  Add projects, pick an accent, and share one link with
+                  recruiters.
+                </p>
+              </div>
+            </div>
+            <div class="pgrid">
+              <div>
+                <div class="pf-hero" id="pfHero">
+                  <span class="ava" id="pfAva"></span>
+                  <div>
+                    <h2 style="margin: 0; color: #fff" id="pfName">
+                      Your name
+                    </h2>
+                    <p style="margin: 2px 0 0; opacity: 0.9" id="pfTag"></p>
+                  </div>
+                </div>
+                <div class="grid g3" id="plist"></div>
+              </div>
+              <div class="grid">
+                <form class="card" id="pForm">
+                  <h3>Add a project</h3>
+                  <label class="f"
+                    >Title<input
+                      class="in"
+                      id="pt"
+                      required
+                      placeholder="e.g. Campus events app"
+                  /></label>
+                  <label class="f"
+                    >What it does<textarea
+                      class="in"
+                      id="pd"
+                      required
+                      style="min-height: 80px"
+                      placeholder="One line on the problem and your result"
+                    ></textarea>
+                  </label>
+                  <label class="f"
+                    >Tags<input
+                      class="in"
+                      id="ptg"
+                      placeholder="Tools you used"
+                  /></label>
+                  <button class="btn" style="width: 100%">
+                    <i data-lucide="plus"></i>Add project
+                  </button>
+                </form>
+                <div class="card">
+                  <h3>Accent colour</h3>
+                  <div class="chips" id="swatches"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 10. SETTINGS ============ -->
+        <style>
+          #v-preferences {
+            --bg: linear-gradient(
+              180deg,
+              light-dark(#f4f6f9, #101318),
+              light-dark(#e9eef6, #121826)
+            );
+            --deco: light-dark(
+              rgba(71, 85, 105, 0.12),
+              rgba(148, 163, 184, 0.08)
+            );
+          }
+          .sgrid {
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 340px), 1fr)
+            );
+            gap: 18px;
+          }
+          .sw-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+          }
+          .sw-row:last-child {
+            border: 0;
+          }
+          .tg {
+            appearance: none;
+            width: 48px;
+            height: 28px;
+            border-radius: 99px;
+            background: light-dark(#cbd5e1, #334155);
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: none;
+            margin: 0;
+          }
+          .tg::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            transition: 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+          }
+          .tg:checked {
+            background: var(--brand);
+          }
+          .tg:checked::after {
+            left: 23px;
+          }
+          .seg {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding: 5px;
+            border-radius: 14px;
+            background: var(--card2);
+          }
+          .seg label {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 15px;
+          }
+          .seg input {
+            position: absolute;
+            opacity: 0;
+          }
+          .seg label:has(input:checked) {
+            background: var(--card);
+            box-shadow: var(--shadow);
+            color: var(--brand);
+          }
+          .seg label:has(input:focus-visible) {
+            outline: 3px solid #818cf8;
+          }
+          .seg svg {
+            width: 17px;
+            height: 17px;
+          }
+        </style>
+        <section class="view" id="v-preferences" data-page="preferences">
+          <div class="bg" aria-hidden="true">
+            <div
+              class="blob"
+              style="
+                width: 360px;
+                height: 360px;
+                background: light-dark(#c7d7ee, #1c2a44);
+                right: -60px;
+                top: -60px;
+              "
+            ></div>
+            <div
+              class="blob"
+              style="
+                width: 300px;
+                height: 300px;
+                background: light-dark(#dde3ea, #1a1f2b);
+                left: -80px;
+                bottom: 0;
+              "
+            ></div>
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-gear" x="1080" y="760" width="80" height="80" />
+              <circle cx="100" cy="120" r="70" />
+              <circle cx="100" cy="120" r="40" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="ph">
+              <div>
+                <span
+                  class="eye"
+                  style="
+                    background: light-dark(#e2e8f0, #1e293b);
+                    color: light-dark(#334155, #cbd5e1);
+                  "
+                  ><i data-lucide="settings"></i>Settings</span
+                >
+                <h2>Make CareerPilot work your way</h2>
+                <p>
+                  Changes apply immediately and are remembered on this device.
+                </p>
+              </div>
+            </div>
+            <div class="sgrid">
+              <div class="card">
+                <h3>Profile</h3>
+                <label class="f"
+                  >Display name<input
+                    class="in"
+                    id="setName"
+                    autocomplete="name"
+                /></label>
+                <label class="f"
+                  >Target role — choose or type any role<input
+                    class="in"
+                    id="setRole"
+                    list="roleList"
+                    autocomplete="off"
+                /></label>
+                <p
+                  class="sample"
+                  id="roleSaved"
+                  style="margin: -4px 0 12px"
+                  aria-live="polite"
+                ></p>
+                <label class="f"
+                  >Weekly learning goal (hours)<input
+                    class="in"
+                    type="number"
+                    min="1"
+                    max="40"
+                    value="10"
+                /></label>
+              </div>
+              <div class="card">
+                <h3>Appearance</h3>
+                <div class="seg" role="radiogroup" aria-label="Theme">
+                  <label
+                    ><input type="radio" name="th" value="light" /><i
+                      data-lucide="sun"
+                    ></i
+                    >Light</label
+                  ><label
+                    ><input type="radio" name="th" value="dark" /><i
+                      data-lucide="moon"
+                    ></i
+                    >Dark</label
+                  ><label
+                    ><input type="radio" name="th" value="system" /><i
+                      data-lucide="monitor"
+                    ></i
+                    >System</label
+                  >
+                </div>
+                <div class="sw-row" style="margin-top: 8px">
+                  <span
+                    ><b>Larger text</b><br /><span
+                      class="muted"
+                      style="font-size: 14px"
+                      >Increase base size to 18px</span
+                    ></span
+                  ><input
+                    type="checkbox"
+                    class="tg"
+                    id="big"
+                    aria-label="Larger text"
+                  />
+                </div>
+                <div class="sw-row">
+                  <span
+                    ><b>Reduce motion</b><br /><span
+                      class="muted"
+                      style="font-size: 14px"
+                      >Stop floating and hover animations</span
+                    ></span
+                  ><input
+                    type="checkbox"
+                    class="tg"
+                    id="calm"
+                    aria-label="Reduce motion"
+                  />
+                </div>
+              </div>
+              <div class="card">
+                <h3>Notifications</h3>
+                <div class="sw-row">
+                  <span>New job matches</span
+                  ><input
+                    type="checkbox"
+                    class="tg"
+                    checked
+                    aria-label="New job matches"
+                  />
+                </div>
+                <div class="sw-row">
+                  <span>Weekly progress summary</span
+                  ><input
+                    type="checkbox"
+                    class="tg"
+                    checked
+                    aria-label="Weekly progress summary"
+                  />
+                </div>
+                <div class="sw-row">
+                  <span>Interview practice reminders</span
+                  ><input
+                    type="checkbox"
+                    class="tg"
+                    aria-label="Interview reminders"
+                  />
+                </div>
+                <div class="sw-row">
+                  <span>Course recommendations</span
+                  ><input
+                    type="checkbox"
+                    class="tg"
+                    checked
+                    aria-label="Course recommendations"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 11. AUTH (Login + Signup) ============ -->
+        <style>
+          #v-login,
+          #v-signup {
+            --bg:
+              radial-gradient(
+                700px 500px at 100% 0%,
+                light-dark(#ddd6fe, #24145a) 0%,
+                transparent 70%
+              ),
+              linear-gradient(
+                135deg,
+                light-dark(#eef2ff, #0b1030),
+                light-dark(#e0f2fe, #0a1a33)
+              );
+            --deco: light-dark(
+              rgba(79, 70, 229, 0.16),
+              rgba(165, 180, 252, 0.12)
+            );
+          }
+          .auth {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            max-width: 1040px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: 0 30px 70px -30px rgb(49 46 129/0.45);
+          }
+          .auth .brand {
+            position: relative;
+            isolation: isolate;
+            padding: clamp(28px, 4vw, 44px);
+            color: #fff;
+            background: linear-gradient(150deg, #3b5bfd, #6d3df5 60%, #8b5cf6);
+            display: flex;
+            flex-direction: column;
+          }
+          .auth .brand svg.deco {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.2);
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+          }
+          .auth .brand h2 {
+            color: #fff;
+            margin-top: auto;
+          }
+          .auth .brand p {
+            opacity: 0.9;
+          }
+          .auth .brand ul {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+            display: grid;
+            gap: 12px;
+          }
+          .auth .brand li {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+          }
+          .auth .brand li svg {
+            width: 20px;
+            height: 20px;
+            flex: none;
+          }
+          .auth form {
+            padding: clamp(24px, 4vw, 44px);
+          }
+          .auth form > p.muted a {
+            color: var(--brand);
+            font-weight: 600;
+          }
+          .fld {
+            margin-bottom: 14px;
+          }
+          .fld > label,
+          .fld .lab {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+          }
+          .fld .opt {
+            font-weight: 400;
+            color: var(--muted);
+          }
+          .err {
+            display: block;
+            color: light-dark(#dc2626, #f87171);
+            font-size: 13px;
+            margin-top: 5px;
+          }
+          .err:empty {
+            display: none;
+          }
+          .in[aria-invalid="true"] {
+            border-color: light-dark(#dc2626, #f87171);
+            box-shadow: 0 0 0 4px rgb(220 38 38/0.12);
+          }
+          .in.ok {
+            border-color: var(--ok);
+          }
+          .pw {
+            position: relative;
+            margin-top: 6px;
+          }
+          .pw .in {
+            margin-top: 0;
+            padding-right: 52px;
+          }
+          .pw button {
+            position: absolute;
+            right: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            color: var(--muted);
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+          }
+          .pw button:hover {
+            color: var(--brand);
+          }
+          .pw button svg {
+            width: 19px;
+            height: 19px;
+          }
+          .meter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 9px;
+          }
+          .meter i {
+            height: 5px;
+            border-radius: 9px;
+            background: var(--card2);
+            transition: 0.25s;
+          }
+          .rules {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3px 12px;
+            font-size: 13px;
+            color: var(--muted);
+          }
+          .rules li::before {
+            content: "○ ";
+          }
+          .rules li.met {
+            color: var(--ok);
+          }
+          .rules li.met::before {
+            content: "✓ ";
+          }
+          .chk {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 14px;
+            cursor: pointer;
+          }
+          .chk input {
+            width: 20px;
+            height: 20px;
+            margin: 1px 0 0;
+            accent-color: var(--brand);
+            flex: none;
+          }
+          .lrow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+          }
+          .lnk {
+            background: none;
+            border: 0;
+            padding: 6px 0;
+            color: var(--brand);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+          }
+          .alert {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+          }
+          .alert svg {
+            width: 18px;
+            height: 18px;
+            flex: none;
+            margin-top: 1px;
+          }
+          .alert.bad {
+            background: light-dark(#fef2f2, #3a1414);
+            color: light-dark(#b91c1c, #fca5a5);
+          }
+          .alert.good {
+            background: light-dark(#f0fdf4, #0f2e1c);
+            color: light-dark(#15803d, #86efac);
+          }
+          .two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 14px;
+          }
+          .btn[disabled] {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+          }
+          .spin {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: #fff;
+            animation: sp 0.7s linear infinite;
+          }
+          @keyframes sp {
+            to {
+              transform: rotate(360deg);
+            }
+          }
+          @media (max-width: 820px) {
+            .auth {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .auth .brand {
+              padding: 22px;
+            }
+            .auth .brand ul,
+            .auth .brand p {
+              display: none;
+            }
+            .auth .brand h2 {
+              margin: 0;
+              font-size: 22px;
+            }
+          }
+          @media (max-width: 520px) {
+            .two {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .rules {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+        <section class="view" id="v-login" data-page="login">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-cap" x="50" y="80" width="70" height="70" />
+              <use href="#s-book" x="1080" y="740" width="70" height="70" />
+              <use href="#s-bulb" x="1100" y="90" width="54" height="54" />
+              <circle cx="120" cy="760" r="70" stroke-dasharray="3 8" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="auth">
+              <div class="brand">
+                <svg
+                  class="deco"
+                  viewBox="0 0 400 600"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <use href="#s-cap" x="250" y="30" width="110" height="110" />
+                  <use href="#s-book" x="30" y="420" width="70" height="70" />
+                  <circle cx="320" cy="480" r="90" stroke-dasharray="3 8" />
+                </svg>
+                <h2>Welcome back</h2>
+                <p>
+                  Pick up where you left off — your roadmap, saved jobs and
+                  practice history are waiting.
+                </p>
+                <ul>
+                  <li><i data-lucide="route"></i>Continue your roadmap</li>
+                  <li><i data-lucide="bookmark"></i>Check saved jobs</li>
+                  <li><i data-lucide="mic"></i>Resume interview practice</li>
+                </ul>
+              </div>
+              <form id="loginForm" novalidate>
+                <h2>Log in to CareerPilot</h2>
+                <p class="muted">
+                  New here? <a href="#signup">Create a free account</a>
+                </p>
+                <div class="alert" id="loginAlert" role="alert" hidden></div>
+                <div class="fld">
+                  <label for="lEmail">Email</label
+                  ><input
+                    class="in"
+                    id="lEmail"
+                    type="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    aria-describedby="lEmail-e"
+                    placeholder="name@example.com"
+                  /><small class="err" id="lEmail-e"></small>
+                </div>
+                <div class="fld">
+                  <div class="lrow">
+                    <label class="lab" for="lPass">Password</label
+                    ><button type="button" class="lnk" id="forgot">
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div class="pw">
+                    <input
+                      class="in"
+                      id="lPass"
+                      type="password"
+                      autocomplete="current-password"
+                      aria-describedby="lPass-e"
+                    /><button
+                      type="button"
+                      class="eyeBtn"
+                      aria-label="Show password"
+                      aria-controls="lPass"
+                    >
+                      <i data-lucide="eye"></i>
+                    </button>
+                  </div>
+                  <small class="err" id="lPass-e"></small>
+                </div>
+                <label class="chk" style="margin: 4px 0 20px"
+                  ><input type="checkbox" id="lRem" />Remember my email on this
+                  device</label
+                >
+                <button class="btn" style="width: 100%">
+                  Log in <i data-lucide="arrow-right"></i>
+                </button>
+              </form>
+            </div>
+            <p class="sample" style="text-align: center; margin-top: 16px">
+              Prototype: forms are checked in the browser only; nothing is sent
+              or stored, and passwords are never saved.
+            </p>
+          </div>
+        </section>
+
+        <section class="view" id="v-signup" data-page="signup">
+          <div class="bg" aria-hidden="true">
+            <svg
+              class="deco"
+              viewBox="0 0 1200 900"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <use href="#s-atom" x="1070" y="70" width="80" height="80" />
+              <use href="#s-pencil" x="40" y="760" width="60" height="60" />
+              <use href="#s-target" x="50" y="90" width="56" height="56" />
+              <path d="M900 860 Q1000 780 1200 820" stroke-dasharray="4 8" />
+            </svg>
+          </div>
+          <div class="wrap">
+            <div class="auth">
+              <div class="brand">
+                <svg
+                  class="deco"
+                  viewBox="0 0 400 600"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <use href="#s-atom" x="240" y="30" width="120" height="120" />
+                  <use href="#s-flag" x="40" y="440" width="70" height="70" />
+                  <path d="M0 380 Q150 300 400 360" stroke-dasharray="4 8" />
+                </svg>
+                <h2>Start your career plan</h2>
+                <p>
+                  Create an account and get a personal roadmap for the role you
+                  want, built in about five minutes.
+                </p>
+                <ul>
+                  <li>
+                    <i data-lucide="sparkles"></i>AI mentor that knows your
+                    goals
+                  </li>
+                  <li>
+                    <i data-lucide="file-text"></i>Resume with an ATS readiness
+                    score
+                  </li>
+                  <li>
+                    <i data-lucide="briefcase"></i>Jobs ranked by your skill
+                    match
+                  </li>
+                </ul>
+              </div>
+              <form id="signupForm" novalidate>
+                <h2>Create your account</h2>
+                <p class="muted">
+                  Already have one? <a href="#login">Log in</a>
+                </p>
+                <div class="alert" id="signupAlert" role="alert" hidden></div>
+                <div class="fld">
+                  <label for="sName">Full name</label
+                  ><input
+                    class="in"
+                    id="sName"
+                    autocomplete="name"
+                    aria-describedby="sName-e"
+                    placeholder="Your full name"
+                  /><small class="err" id="sName-e"></small>
+                </div>
+                <div class="two">
+                  <div class="fld">
+                    <label for="sEmail">Email</label
+                    ><input
+                      class="in"
+                      id="sEmail"
+                      type="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      aria-describedby="sEmail-e"
+                      placeholder="name@example.com"
+                    /><small class="err" id="sEmail-e"></small>
+                  </div>
+                  <div class="fld">
+                    <label for="sPhone"
+                      >Mobile <span class="opt">(optional)</span></label
+                    ><input
+                      class="in"
+                      id="sPhone"
+                      type="tel"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      aria-describedby="sPhone-e"
+                      placeholder="98765 43210"
+                    /><small class="err" id="sPhone-e"></small>
+                  </div>
+                </div>
+                <div class="fld">
+                  <label for="sRole"
+                    >Target role
+                    <span class="opt"
+                      >— pick from the list or type your own</span
+                    ></label
+                  ><input
+                    class="in"
+                    id="sRole"
+                    list="roleList"
+                    autocomplete="off"
+                    aria-describedby="sRole-e"
+                    placeholder="e.g. Data Analyst, Teacher, Chartered Accountant"
+                  /><small class="err" id="sRole-e"></small>
+                </div>
+                <div class="fld">
+                  <label class="lab" for="sPass">Password</label>
+                  <div class="pw">
+                    <input
+                      class="in"
+                      id="sPass"
+                      type="password"
+                      autocomplete="new-password"
+                      aria-describedby="sPass-r sPass-e"
+                    /><button
+                      type="button"
+                      class="eyeBtn"
+                      aria-label="Show password"
+                      aria-controls="sPass"
+                    >
+                      <i data-lucide="eye"></i>
+                    </button>
+                  </div>
+                  <div class="meter" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                  <ul
+                    class="rules"
+                    id="sPass-r"
+                    aria-label="Password requirements"
+                  ></ul>
+                  <small class="err" id="sPass-e"></small>
+                </div>
+                <div class="fld">
+                  <label class="lab" for="sConf">Confirm password</label>
+                  <div class="pw">
+                    <input
+                      class="in"
+                      id="sConf"
+                      type="password"
+                      autocomplete="new-password"
+                      aria-describedby="sConf-e"
+                    /><button
+                      type="button"
+                      class="eyeBtn"
+                      aria-label="Show password"
+                      aria-controls="sConf"
+                    >
+                      <i data-lucide="eye"></i>
+                    </button>
+                  </div>
+                  <small class="err" id="sConf-e"></small>
+                </div>
+                <div class="fld">
+                  <label class="chk"
+                    ><input
+                      type="checkbox"
+                      id="sTerms"
+                      aria-describedby="sTerms-e"
+                    />I agree to the Terms of Service and Privacy Policy</label
+                  ><small class="err" id="sTerms-e"></small>
+                </div>
+                <button class="btn" style="width: 100%; margin-top: 6px">
+                  Create account <i data-lucide="arrow-right"></i>
+                </button>
+              </form>
+            </div>
+            <p class="sample" style="text-align: center; margin-top: 16px">
+              Prototype: forms are checked in the browser only; nothing is sent
+              or stored, and passwords are never saved.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <datalist id="roleList">
+      <option value="Frontend Developer"></option>
+      <option value="Backend Developer"></option>
+      <option value="Data Analyst"></option>
+      <option value="Data Scientist"></option>
+      <option value="UI/UX Designer"></option>
+      <option value="Product Manager"></option>
+      <option value="Digital Marketing Executive"></option>
+      <option value="Business Analyst"></option>
+    </datalist>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+      {
+        const $ = (s) => document.querySelector(s),
+          $$ = (s) => [...document.querySelectorAll(s)];
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const icons = () => {
+          try {
+            window.lucide && lucide.createIcons();
+          } catch (e) {}
+        };
+        const store = {
+          get(k, d) {
+            try {
+              const v = localStorage.getItem("cp-" + k);
+              return v == null ? d : JSON.parse(v);
+            } catch (e) {
+              return d;
+            }
+          },
+          set(k, v) {
+            try {
+              localStorage.setItem("cp-" + k, JSON.stringify(v));
+            } catch (e) {}
+          },
+        };
+        const chipBar = (el, items, cur, on) => {
+          el.innerHTML = items
+            .map(
+              (t) =>
+                `<button class="chip" aria-pressed="${t === cur}">${esc(t)}</button>`,
+            )
+            .join("");
+          el.onclick = (e) => {
+            const b = e.target.closest(".chip");
+            if (!b) return;
+            [...el.children].forEach((c) =>
+              c.setAttribute("aria-pressed", c === b),
+            );
+            on(b.textContent);
+          };
+        };
+
+        /* ---------- Theme ---------- */
+        const root = document.documentElement;
+        const applyTheme = (t) => {
+          if (t === "system") root.removeAttribute("data-theme");
+          else root.dataset.theme = t;
+          store.set("theme", t);
+          const dark =
+            t === "dark" ||
+            (t === "system" &&
+              matchMedia("(prefers-color-scheme:dark)").matches);
+          $("#themeBtn").innerHTML =
+            `<i data-lucide="${dark ? "sun" : "moon"}"></i>`;
+          $$("input[name=th]").forEach((r) => (r.checked = r.value === t));
+          icons();
+        };
+        const initial = store.get("theme", root.dataset.theme || "system");
+        $("#themeBtn").onclick = () => {
+          const dark =
+            root.dataset.theme === "dark" ||
+            (!root.dataset.theme &&
+              matchMedia("(prefers-color-scheme:dark)").matches);
+          applyTheme(dark ? "light" : "dark");
+        };
+        $$("input[name=th]").forEach(
+          (r) => (r.onchange = () => applyTheme(r.value)),
+        );
+        const big = $("#big"),
+          calm = $("#calm");
+        big.checked = store.get("big", false);
+        calm.checked = store.get("calm", false);
+        const acc = () => {
+          root.classList.toggle("big", big.checked);
+          root.classList.toggle("calm", calm.checked);
+          store.set("big", big.checked);
+          store.set("calm", calm.checked);
+        };
+        big.onchange = calm.onchange = acc;
+        acc();
+
+        /* ---------- Landing modules ---------- */
+        const mods = [
+          [
+            "layout-dashboard",
+            "Dashboard",
+            "Progress, goals and next steps at a glance.",
+            "dashboard",
+          ],
+          [
+            "file-text",
+            "Resume Studio",
+            "Live editor with an ATS readiness score.",
+            "resume",
+          ],
+          [
+            "briefcase",
+            "Job Explorer",
+            "Openings ranked by your skill match.",
+            "jobs",
+          ],
+          [
+            "sparkles",
+            "CareerBot",
+            "An AI mentor that knows your profile.",
+            "careerbot",
+          ],
+          [
+            "graduation-cap",
+            "Skills Center",
+            "Bite-size lessons for your skill gaps.",
+            "skills",
+          ],
+          [
+            "route",
+            "Career Roadmap",
+            "Milestones from today to your target role.",
+            "roadmap",
+          ],
+          [
+            "mic",
+            "Interview Lab",
+            "Timed practice with structured feedback.",
+            "interview",
+          ],
+          [
+            "palette",
+            "Portfolio Builder",
+            "A shareable page for your best projects.",
+            "portfolio",
+          ],
+        ];
+        $("#modGrid").innerHTML = mods
+          .map(
+            ([i, n, d, h]) =>
+              `<a class="card hov mod" href="#${h}"><div class="ico"><i data-lucide="${i}"></i></div><h3>${n}</h3><p>${d}</p></a>`,
+          )
+          .join("");
+
+        /* ---------- Role packs: everything that changes with the target role ---------- */
+        /* sk: [icon, course, % done, level, lessons]  rm: [milestone, weeks, detail]  jt: job titles  p: [intern ₹k/month, full-time LPA low, high] */
+        const ROLES = {
+          "frontend developer": {
+            t: [
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "Tailwind CSS",
+              "Git",
+              "Accessibility",
+            ],
+            h: "Frontend Developer · React & TypeScript",
+            s: "Final-year B.Tech student who builds accessible React interfaces. Shipped 4 projects used by 1,200+ classmates and cut page load time by 38% on a college portal.",
+            e: "Web Development Intern — Brightlane Labs (May–Jul 2026)\nBuilt 12 reusable UI components; reduced bug reports by 25%.\nLed migration of 3 pages from jQuery to React.",
+            tg: "Frontend developer building accessible, fast web apps",
+            sk: [
+              [
+                "code",
+                "TypeScript Essentials",
+                64,
+                "Intermediate",
+                "12 lessons",
+              ],
+              ["atom", "React Patterns", 48, "Intermediate", "16 lessons"],
+              ["test-tube", "Testing with Vitest", 0, "Beginner", "8 lessons"],
+              [
+                "accessibility",
+                "Web Accessibility",
+                0,
+                "Beginner",
+                "10 lessons",
+              ],
+              ["git-branch", "Git & GitHub", 100, "Beginner", "9 lessons"],
+              ["palette", "Tailwind CSS", 100, "Beginner", "7 lessons"],
+            ],
+            rm: [
+              [
+                "HTML, CSS & JavaScript basics",
+                2,
+                "Semantic HTML, responsive layout, DOM and ES6+.",
+              ],
+              [
+                "Git and developer workflow",
+                1,
+                "Branches, pull requests, code review etiquette.",
+              ],
+              [
+                "Build with React",
+                3,
+                "Components, state, hooks and data fetching.",
+              ],
+              [
+                "TypeScript and testing",
+                3,
+                "Types for props and APIs; unit tests with Vitest.",
+              ],
+              [
+                "Portfolio projects",
+                3,
+                "Two complete projects with case studies.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "Targeted applications and mock interviews.",
+              ],
+            ],
+            jt: [
+              "Frontend Developer Intern",
+              "Junior React Developer",
+              "UI Engineer (Fresher)",
+              "Web Developer",
+              "Frontend Trainee",
+              "Associate Software Engineer",
+            ],
+            p: [35, 5, 8],
+            tq: [
+              "Explain the difference between props and state in React.",
+              "How would you make a slow page load faster?",
+              "What happens when you type a URL into the browser?",
+            ],
+            gap: "<b>TypeScript</b> and <b>testing</b>",
+            iv: "JavaScript fundamentals (closures, promises), a small React task, and one behavioural question",
+            pj: [
+              [
+                "Campus Events App",
+                "Students find and RSVP to college events; 600+ sign-ups in the first month.",
+                "React, Firebase",
+              ],
+              [
+                "Accessible Weather",
+                "Weather dashboard that scores 100 on Lighthouse accessibility.",
+                "TypeScript, Vite",
+              ],
+              [
+                "Study Group Finder",
+                "Matches classmates by course and free time.",
+                "Next.js, Supabase",
+              ],
+            ],
+          },
+          "backend developer": {
+            t: [
+              "Node.js",
+              "Express",
+              "PostgreSQL",
+              "REST APIs",
+              "Docker",
+              "Git",
+            ],
+            h: "Backend Developer · Node.js & PostgreSQL",
+            s: "Computer science graduate who designs reliable APIs. Built a placement-portal backend serving 3,000+ students with 99.9% uptime over one semester.",
+            e: "Backend Intern — Tidepool Fintech (Jan–Jun 2026)\nBuilt 9 REST endpoints for a payments dashboard.\nCut slow query time from 2.4 s to 300 ms with indexing.",
+            tg: "Backend developer building fast, secure APIs",
+            sk: [
+              ["server", "Node.js & Express", 70, "Intermediate", "14 lessons"],
+              [
+                "database",
+                "SQL & PostgreSQL",
+                55,
+                "Intermediate",
+                "12 lessons",
+              ],
+              ["shield", "API Security & Auth", 0, "Intermediate", "9 lessons"],
+              ["container", "Docker Basics", 0, "Beginner", "8 lessons"],
+              ["git-branch", "Git & GitHub", 100, "Beginner", "9 lessons"],
+              [
+                "code",
+                "JavaScript Fundamentals",
+                100,
+                "Beginner",
+                "10 lessons",
+              ],
+            ],
+            rm: [
+              [
+                "Programming fundamentals",
+                2,
+                "JavaScript or Python, data structures, problem solving.",
+              ],
+              [
+                "Databases and SQL",
+                2,
+                "Schema design, joins, indexes, transactions.",
+              ],
+              [
+                "Build REST APIs",
+                3,
+                "Express routes, validation, error handling.",
+              ],
+              [
+                "Auth, security and testing",
+                3,
+                "JWT, hashing, input validation, API tests.",
+              ],
+              [
+                "Deploy a project",
+                2,
+                "Docker, environment variables, a cloud host.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "System-design basics and mock interviews.",
+              ],
+            ],
+            jt: [
+              "Backend Developer Intern",
+              "Junior Node.js Developer",
+              "API Engineer (Fresher)",
+              "Software Engineer – Backend",
+              "Backend Trainee",
+              "Associate Platform Engineer",
+            ],
+            p: [30, 5, 9],
+            tq: [
+              "What is the difference between SQL and NoSQL databases?",
+              "How would you secure a REST API?",
+              "Explain what an index does and when it can hurt performance.",
+            ],
+            gap: "<b>API security</b> and <b>Docker</b>",
+            iv: "SQL queries, REST design, one coding problem on arrays or strings, and one behavioural question",
+            pj: [
+              [
+                "Placement Portal API",
+                "REST API for job postings and applications with role-based access.",
+                "Node.js, PostgreSQL",
+              ],
+              [
+                "URL Shortener",
+                "Short links with click analytics and rate limiting.",
+                "Express, Redis",
+              ],
+              [
+                "Library System",
+                "Book issue and return tracking with fines.",
+                "Python, Flask",
+              ],
+            ],
+          },
+          "data analyst": {
+            t: [
+              "SQL",
+              "Excel",
+              "Power BI",
+              "Python",
+              "Statistics",
+              "Data Visualization",
+            ],
+            h: "Data Analyst · SQL, Excel & Power BI",
+            s: "Commerce graduate who turns raw data into decisions. Built a sales dashboard that helped a local retailer cut slow-moving stock by 18% in one quarter.",
+            e: "Data Analyst Intern — Lumen Edtech (Feb–Jul 2026)\nCleaned and merged 50,000+ rows of student data in SQL.\nBuilt 3 Power BI dashboards used in weekly reviews.",
+            tg: "Data analyst turning messy data into clear decisions",
+            sk: [
+              [
+                "database",
+                "SQL for Analysis",
+                65,
+                "Intermediate",
+                "14 lessons",
+              ],
+              ["table", "Advanced Excel", 80, "Intermediate", "10 lessons"],
+              ["activity", "Power BI Dashboards", 30, "Beginner", "12 lessons"],
+              ["sigma", "Statistics for Analysts", 0, "Beginner", "9 lessons"],
+              ["code", "Python with Pandas", 0, "Beginner", "15 lessons"],
+              [
+                "presentation",
+                "Data Storytelling",
+                100,
+                "Beginner",
+                "6 lessons",
+              ],
+            ],
+            rm: [
+              [
+                "Excel and data basics",
+                2,
+                "Formulas, pivot tables, cleaning and lookups.",
+              ],
+              [
+                "SQL for analysis",
+                3,
+                "SELECT, joins, GROUP BY, window functions.",
+              ],
+              [
+                "Statistics essentials",
+                2,
+                "Averages, spread, distributions, A/B tests.",
+              ],
+              [
+                "Dashboards with Power BI",
+                3,
+                "Data models, DAX basics, clear visuals.",
+              ],
+              [
+                "Portfolio case studies",
+                2,
+                "Three analyses on public datasets with insights.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "SQL tests, case questions and mock interviews.",
+              ],
+            ],
+            jt: [
+              "Data Analyst Intern",
+              "Junior Data Analyst",
+              "MIS Executive",
+              "Business Intelligence Analyst",
+              "Analytics Trainee",
+              "Associate Data Analyst",
+            ],
+            p: [25, 4, 7],
+            tq: [
+              "Write a SQL query to find the top 3 products by revenue in each region.",
+              "How would you handle missing values in a dataset?",
+              "Explain the difference between a pivot table and a GROUP BY query.",
+            ],
+            gap: "<b>Power BI</b> and <b>statistics</b>",
+            iv: "a timed SQL test, an Excel task, one case question on reading a chart, and one behavioural question",
+            pj: [
+              [
+                "Retail Sales Dashboard",
+                "Power BI dashboard tracking sales, margin and stock by store.",
+                "Power BI, Excel",
+              ],
+              [
+                "Customer Churn Analysis",
+                "Found the 3 biggest churn drivers in a telecom dataset.",
+                "SQL, Python",
+              ],
+              [
+                "IPL Stats Explorer",
+                "Interactive analysis of player and team performance.",
+                "Python, Pandas",
+              ],
+            ],
+          },
+          "data scientist": {
+            t: [
+              "Python",
+              "Machine Learning",
+              "Statistics",
+              "SQL",
+              "Pandas",
+              "Scikit-learn",
+            ],
+            h: "Data Scientist · Python & Machine Learning",
+            s: "M.Sc. Statistics student who builds practical ML models. Created a crop-yield predictor with 87% accuracy on district-level government data.",
+            e: "ML Intern — Kestrel Health (Jan–Jun 2026)\nBuilt a readmission-risk model on 20,000 patient records.\nImproved recall by 12% through feature engineering.",
+            tg: "Data scientist building models that solve real problems",
+            sk: [
+              [
+                "code",
+                "Python for Data Science",
+                75,
+                "Intermediate",
+                "14 lessons",
+              ],
+              [
+                "brain",
+                "Machine Learning Basics",
+                40,
+                "Intermediate",
+                "18 lessons",
+              ],
+              [
+                "sigma",
+                "Probability & Statistics",
+                60,
+                "Intermediate",
+                "12 lessons",
+              ],
+              ["database", "SQL for Data Science", 0, "Beginner", "10 lessons"],
+              ["activity", "Model Evaluation", 0, "Intermediate", "8 lessons"],
+              [
+                "presentation",
+                "Communicating Results",
+                100,
+                "Beginner",
+                "6 lessons",
+              ],
+            ],
+            rm: [
+              [
+                "Python and maths foundations",
+                3,
+                "Python, linear algebra, probability.",
+              ],
+              ["Data wrangling", 2, "Pandas, cleaning, feature engineering."],
+              [
+                "Machine learning",
+                4,
+                "Regression, classification, trees, validation.",
+              ],
+              [
+                "Model evaluation and deployment",
+                2,
+                "Metrics, overfitting, a simple API.",
+              ],
+              [
+                "Kaggle-style projects",
+                3,
+                "Two end-to-end projects with write-ups.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "ML theory, case studies and coding rounds.",
+              ],
+            ],
+            jt: [
+              "Data Science Intern",
+              "Junior Data Scientist",
+              "ML Engineer (Fresher)",
+              "Applied Scientist Trainee",
+              "AI/ML Intern",
+              "Associate Data Scientist",
+            ],
+            p: [35, 6, 10],
+            tq: [
+              "Explain the bias–variance trade-off.",
+              "How would you evaluate a classification model on imbalanced data?",
+              "What is overfitting and how do you prevent it?",
+            ],
+            gap: "<b>model evaluation</b> and <b>SQL</b>",
+            iv: "ML theory questions, a Python coding task, one case study, and one behavioural question",
+            pj: [
+              [
+                "Crop Yield Predictor",
+                "Regression model on district rainfall and soil data.",
+                "Python, Scikit-learn",
+              ],
+              [
+                "Fake News Classifier",
+                "Text classifier with 91% F1 on a public dataset.",
+                "NLP, TF-IDF",
+              ],
+              [
+                "Hospital Readmission Model",
+                "Predicts 30-day readmission risk.",
+                "XGBoost, Pandas",
+              ],
+            ],
+          },
+          "ui/ux designer": {
+            t: [
+              "Figma",
+              "User Research",
+              "Wireframing",
+              "Prototyping",
+              "Design Systems",
+              "Usability Testing",
+            ],
+            h: "UI/UX Designer · Figma & User Research",
+            s: "Design student who makes interfaces people understand at first glance. Redesigned a college app flow and cut task time by 40% in usability tests.",
+            e: "UX Design Intern — Orbitwave (Mar–Jul 2026)\nRan 8 user interviews and mapped 2 key journeys.\nDesigned 30+ screens and a shared component library in Figma.",
+            tg: "UI/UX designer crafting clear, human-centred experiences",
+            sk: [
+              [
+                "pen-tool",
+                "Figma Fundamentals",
+                85,
+                "Intermediate",
+                "10 lessons",
+              ],
+              [
+                "users",
+                "User Research Methods",
+                45,
+                "Intermediate",
+                "9 lessons",
+              ],
+              [
+                "layout-grid",
+                "Wireframing & Layout",
+                60,
+                "Beginner",
+                "8 lessons",
+              ],
+              [
+                "mouse-pointer-click",
+                "Interactive Prototyping",
+                0,
+                "Intermediate",
+                "7 lessons",
+              ],
+              ["palette", "Design Systems", 0, "Intermediate", "11 lessons"],
+              [
+                "accessibility",
+                "Accessible Design",
+                100,
+                "Beginner",
+                "6 lessons",
+              ],
+            ],
+            rm: [
+              [
+                "Design fundamentals",
+                2,
+                "Typography, colour, spacing, hierarchy.",
+              ],
+              ["Figma skills", 2, "Frames, auto layout, components."],
+              ["User research", 3, "Interviews, personas, journey maps."],
+              [
+                "Wireframes to prototypes",
+                3,
+                "Flows, interactions, usability testing.",
+              ],
+              [
+                "Case-study portfolio",
+                3,
+                "Three case studies showing your process.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "Portfolio reviews and design challenges.",
+              ],
+            ],
+            jt: [
+              "UI/UX Design Intern",
+              "Junior Product Designer",
+              "UI Designer (Fresher)",
+              "UX Designer",
+              "Visual Design Trainee",
+              "Associate UX Designer",
+            ],
+            p: [25, 4, 8],
+            tq: [
+              "Walk me through your design process for one project.",
+              "How do you decide what to test in a usability study?",
+              "How would you design for users with low vision?",
+            ],
+            gap: "<b>prototyping</b> and <b>design systems</b>",
+            iv: "a portfolio walkthrough, a short design challenge, and questions on how you use research",
+            pj: [
+              [
+                "Canteen Pre-order App",
+                "Cut queue time with a 3-tap ordering flow, tested with 12 students.",
+                "Figma, Research",
+              ],
+              [
+                "Bus Pass Redesign",
+                "Simplified renewal from 7 steps to 3.",
+                "UX, Prototyping",
+              ],
+              [
+                "Design System Starter",
+                "30 accessible components with usage notes.",
+                "Figma, Tokens",
+              ],
+            ],
+          },
+          "product manager": {
+            t: [
+              "Product Strategy",
+              "User Research",
+              "Roadmapping",
+              "Analytics",
+              "Agile",
+              "Communication",
+            ],
+            h: "Associate Product Manager",
+            s: "MBA student who connects user needs with business goals. Led a campus app launch that reached 2,500 weekly users within two months.",
+            e: "Product Intern — Arcwell Systems (Apr–Jul 2026)\nWrote 6 PRDs and prioritised a 40-item backlog.\nRan an A/B test that lifted sign-up conversion by 9%.",
+            tg: "Aspiring product manager who ships what users need",
+            sk: [
+              ["target", "Product Thinking", 60, "Beginner", "10 lessons"],
+              ["users", "Customer Discovery", 50, "Beginner", "8 lessons"],
+              [
+                "clipboard-list",
+                "Writing PRDs",
+                0,
+                "Intermediate",
+                "6 lessons",
+              ],
+              ["activity", "Product Analytics", 0, "Intermediate", "9 lessons"],
+              ["workflow", "Agile & Scrum", 100, "Beginner", "7 lessons"],
+              [
+                "presentation",
+                "Stakeholder Communication",
+                100,
+                "Beginner",
+                "6 lessons",
+              ],
+            ],
+            rm: [
+              [
+                "Learn the PM role",
+                1,
+                "What PMs do, key frameworks and vocabulary.",
+              ],
+              [
+                "Customer discovery",
+                2,
+                "Interviews, problem statements, personas.",
+              ],
+              ["Prioritisation and roadmaps", 2, "RICE, MoSCoW, writing PRDs."],
+              [
+                "Metrics and analytics",
+                3,
+                "North-star metrics, funnels, A/B tests.",
+              ],
+              [
+                "Product case studies",
+                3,
+                "Two teardown or improvement case studies.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "Product sense, estimation and behavioural rounds.",
+              ],
+            ],
+            jt: [
+              "Product Management Intern",
+              "Associate Product Manager",
+              "Product Analyst",
+              "Junior Product Owner",
+              "APM Trainee",
+              "Business Product Associate",
+            ],
+            p: [40, 8, 14],
+            tq: [
+              "How would you improve a food-delivery app you use?",
+              "How would you prioritise 10 feature requests with one engineer?",
+              "Which metric would you track for a learning app, and why?",
+            ],
+            gap: "<b>writing PRDs</b> and <b>product analytics</b>",
+            iv: "a product-sense question, a guesstimate, one metrics question, and one behavioural question",
+            pj: [
+              [
+                "Campus App Teardown",
+                "Found 3 drop-off points and proposed fixes with mockups.",
+                "Research, Figma",
+              ],
+              [
+                "Habit Tracker PRD",
+                "Full PRD with goals, user stories and success metrics.",
+                "PRD, Metrics",
+              ],
+              [
+                "Pricing Experiment",
+                "Designed an A/B test for a student subscription plan.",
+                "Analytics, A/B",
+              ],
+            ],
+          },
+          "digital marketing executive": {
+            t: [
+              "SEO",
+              "Google Ads",
+              "Social Media",
+              "Content Writing",
+              "Email Marketing",
+              "Analytics",
+            ],
+            h: "Digital Marketing Executive · SEO & Performance",
+            s: "BBA graduate who grows brands online. Grew a college fest's Instagram from 800 to 6,500 followers in 10 weeks with a content calendar.",
+            e: "Marketing Intern — Lumen Edtech (Jan–May 2026)\nWrote 20 SEO blogs; 5 now rank on Google page one.\nManaged ₹50,000 ad budget at a 3.1× return.",
+            tg: "Digital marketer growing brands with content and data",
+            sk: [
+              ["search", "SEO Fundamentals", 70, "Beginner", "10 lessons"],
+              [
+                "megaphone",
+                "Google & Meta Ads",
+                35,
+                "Intermediate",
+                "12 lessons",
+              ],
+              ["share-2", "Social Media Strategy", 80, "Beginner", "8 lessons"],
+              ["mail", "Email Marketing", 0, "Beginner", "6 lessons"],
+              [
+                "activity",
+                "Marketing Analytics",
+                0,
+                "Intermediate",
+                "9 lessons",
+              ],
+              ["file-text", "Copywriting", 100, "Beginner", "7 lessons"],
+            ],
+            rm: [
+              ["Marketing basics", 1, "Funnels, audiences, channels."],
+              [
+                "Content and copywriting",
+                2,
+                "Blogs, captions, landing-page copy.",
+              ],
+              ["SEO", 3, "Keywords, on-page SEO, links."],
+              ["Paid ads", 3, "Google and Meta campaigns, budgets, targeting."],
+              [
+                "Analytics and reporting",
+                2,
+                "Google Analytics, UTM links, reports.",
+              ],
+              [
+                "Apply and interview",
+                2,
+                "Campaign case studies and mock interviews.",
+              ],
+            ],
+            jt: [
+              "Digital Marketing Intern",
+              "SEO Executive",
+              "Social Media Executive",
+              "Performance Marketing Associate",
+              "Content Marketing Trainee",
+              "Digital Marketing Executive",
+            ],
+            p: [20, 3, 6],
+            tq: [
+              "How would you increase organic traffic to a new website?",
+              "Which metrics show whether an ad campaign worked?",
+              "Plan a one-month Instagram strategy for a coaching institute.",
+            ],
+            gap: "<b>paid ads</b> and <b>analytics</b>",
+            iv: "a campaign case question, an SEO or ads basics round, and one behavioural question",
+            pj: [
+              [
+                "College Fest Campaign",
+                "Grew followers 8× in 10 weeks with reels and contests.",
+                "Instagram, Content",
+              ],
+              [
+                "SEO Blog Series",
+                "20 articles; 5 ranking on page one.",
+                "SEO, WordPress",
+              ],
+              [
+                "Ad Campaign Report",
+                "₹50k spend at 3.1× return with A/B creatives.",
+                "Google Ads, Meta",
+              ],
+            ],
+          },
+          "business analyst": {
+            t: [
+              "Requirements Gathering",
+              "SQL",
+              "Excel",
+              "Process Mapping",
+              "Power BI",
+              "Communication",
+            ],
+            h: "Business Analyst · Requirements & Data",
+            s: "Engineering graduate who bridges business and tech teams. Mapped an admissions process and removed 4 manual steps, saving 30 staff hours a month.",
+            e: "Business Analyst Intern — Arcwell Systems (Feb–Jun 2026)\nGathered requirements from 6 departments.\nWrote 15 user stories and acceptance criteria.",
+            tg: "Business analyst turning requirements into working solutions",
+            sk: [
+              [
+                "clipboard-list",
+                "Requirements Gathering",
+                60,
+                "Beginner",
+                "8 lessons",
+              ],
+              [
+                "workflow",
+                "Process Mapping (BPMN)",
+                40,
+                "Beginner",
+                "7 lessons",
+              ],
+              ["database", "SQL Basics", 0, "Beginner", "10 lessons"],
+              ["table", "Excel for Business", 80, "Intermediate", "9 lessons"],
+              ["activity", "Power BI Reporting", 0, "Beginner", "10 lessons"],
+              [
+                "presentation",
+                "Stakeholder Communication",
+                100,
+                "Beginner",
+                "6 lessons",
+              ],
+            ],
+            rm: [
+              [
+                "Understand business analysis",
+                1,
+                "Role, deliverables, BA frameworks.",
+              ],
+              [
+                "Requirements and user stories",
+                2,
+                "Interviews, BRDs, acceptance criteria.",
+              ],
+              ["Process modelling", 2, "As-is and to-be flows, BPMN."],
+              ["Data skills", 3, "Excel, SQL, Power BI reports."],
+              [
+                "Case studies",
+                2,
+                "Two documented process-improvement projects.",
+              ],
+              ["Apply and interview", 2, "Case rounds and mock interviews."],
+            ],
+            jt: [
+              "Business Analyst Intern",
+              "Junior Business Analyst",
+              "Process Analyst",
+              "IT Business Analyst (Fresher)",
+              "BA Trainee",
+              "Associate Consultant",
+            ],
+            p: [25, 5, 8],
+            tq: [
+              "How do you gather requirements from stakeholders who disagree?",
+              "Write a user story with acceptance criteria for a login feature.",
+              "How would you measure whether a new process is working?",
+            ],
+            gap: "<b>SQL</b> and <b>process mapping</b>",
+            iv: "a business case, a requirements scenario, a short SQL or Excel task, and one behavioural question",
+            pj: [
+              [
+                "Admissions Process Redesign",
+                "Removed 4 manual steps; saved 30 hours a month.",
+                "BPMN, Visio",
+              ],
+              [
+                "Inventory Requirements",
+                "BRD and 15 user stories for a stock app.",
+                "Requirements, Jira",
+              ],
+              [
+                "Sales KPI Report",
+                "Monthly KPI report automated in Power BI.",
+                "Power BI, Excel",
+              ],
+            ],
+          },
+        };
+        const titleCase = (r) =>
+          r
+            .replace(/\s+/g, " ")
+            .trim()
+            .replace(
+              /(^|[\s(\/-])(\p{Ll})/gu,
+              (m, a, b) => a + b.toUpperCase(),
+            );
+        /* Any role not listed above still gets a complete, role-named plan */
+        const genPack = (R) => ({
+          t: [
+            "Communication",
+            "Problem solving",
+            "MS Excel",
+            "Teamwork",
+            "Time management",
+            R + " fundamentals",
+          ],
+          h: R,
+          s: `Motivated graduate preparing for a career as a ${R}. Quick learner with strong communication skills and hands-on project experience.`,
+          e: `${R} Intern — (add company and dates)\nDescribe one task you owned and its result.\nAdd a number: people helped, time saved, or targets met.`,
+          tg: `Aspiring ${R}`,
+          sk: [
+            ["book-open", R + " Fundamentals", 30, "Beginner", "10 lessons"],
+            ["wrench", "Core Tools for the Role", 0, "Beginner", "8 lessons"],
+            [
+              "briefcase",
+              "Real-world Practice",
+              0,
+              "Intermediate",
+              "6 lessons",
+            ],
+            ["table", "Excel & Data Basics", 60, "Beginner", "9 lessons"],
+            [
+              "message-square",
+              "Professional Communication",
+              100,
+              "Beginner",
+              "6 lessons",
+            ],
+            ["users", "Teamwork & Stakeholders", 0, "Beginner", "5 lessons"],
+          ],
+          rm: [
+            [
+              "Understand the role",
+              1,
+              `What a ${R} does day to day, career paths and the qualifications employers ask for.`,
+            ],
+            [
+              "Build core knowledge",
+              3,
+              `The key concepts every ${R} is expected to know.`,
+            ],
+            [
+              "Learn the key tools",
+              3,
+              "The software, methods or certifications listed most often in job posts.",
+            ],
+            [
+              "Hands-on practice",
+              3,
+              "An internship, volunteer work or project that shows real work.",
+            ],
+            [
+              "Build proof of work",
+              2,
+              "Portfolio, certificates and a role-focused resume.",
+            ],
+            [
+              "Apply and interview",
+              2,
+              "Targeted applications and mock interviews.",
+            ],
+          ],
+          jt: [
+            R + " Intern",
+            "Junior " + R,
+            "Associate " + R,
+            R + " Trainee",
+            R,
+            "Assistant " + R,
+          ],
+          p: null,
+          tq: [
+            `What does a typical day look like for a ${R}?`,
+            `Which tools or methods would you rely on as a ${R}, and why?`,
+            `Describe a common problem a ${R} faces and how you would solve it.`,
+          ],
+          gap: `<b>${esc(R)} fundamentals</b> and the <b>core tools</b> employers list`,
+          iv: `role knowledge questions for a ${esc(R)}, one practical scenario, and one behavioural question`,
+          pj: [
+            [
+              R + " Project",
+              "Describe a project or assignment that shows your skills for this role.",
+              R + ", Fundamentals",
+            ],
+            [
+              "Internship / Volunteer Work",
+              "What you did, for whom, and the result.",
+              "Teamwork, Communication",
+            ],
+            [
+              "Certification",
+              "A course or certificate related to the role.",
+              "Learning",
+            ],
+          ],
+        });
+        const roleKey = (r) =>
+          (r || "").trim().toLowerCase().replace(/\s+/g, " ");
+        let P = null,
+          R = "",
+          known = true;
+        const cos = [
+          "Nimbus Labs",
+          "Orbitwave",
+          "Kestrel Health",
+          "Lumen Edtech",
+          "Arcwell Systems",
+          "Tidepool Fintech",
+        ];
+        const where = [
+          ["Bengaluru", "Internship"],
+          ["Remote", "Full-time"],
+          ["Pune", "Full-time"],
+          ["Hyderabad", "Full-time"],
+          ["Remote", "Internship"],
+          ["Chennai", "Full-time"],
+        ];
+        const jcol = [
+          "#4f46e5",
+          "#0ea5b7",
+          "#16a34a",
+          "#d97706",
+          "#db2777",
+          "#7c3aed",
+        ];
+        const pay = (i, p) => {
+          if (!p)
+            return where[i][1] === "Internship"
+              ? "Stipend varies"
+              : "Salary varies";
+          const [a, lo, hi] = p,
+            o = [0, 1, 0, -1, 0, 2][i];
+          return where[i][1] === "Internship"
+            ? `₹${i ? a - 8 : a}k/month`
+            : `₹${lo + o}–${hi + o} LPA`;
+        };
+
+        /* ---------- Dashboard ---------- */
+        $("#kpis").innerHTML = [
+          ["target", "Profile strength", "78%", "+6 this week"],
+          ["send", "Applications", "12", "3 in review"],
+          ["mic", "Mock interviews", "5", "avg score 7.4"],
+          ["flame", "Learning streak", "9 days", "best so far"],
+        ]
+          .map(
+            ([i, l, v, s]) =>
+              `<div class="card hov kpi"><div class="row"><div class="ico" style="width:38px;height:38px"><i data-lucide="${i}"></i></div><span class="muted" style="font-size:14px">${l}</span></div><b>${v}</b><small>${s}</small></div>`,
+          )
+          .join("");
+        const hrs = [
+          ["Mon", 0.8],
+          ["Tue", 1.2],
+          ["Wed", 0.5],
+          ["Thu", 1.6],
+          ["Fri", 0.9],
+          ["Sat", 1.4],
+          ["Sun", 0],
+        ];
+        $("#hours").innerHTML = hrs
+          .map(
+            ([d, h]) =>
+              `<div title="${h} h"><span style="height:${Math.max((h / 1.6) * 100, 3)}%"></span>${d}</div>`,
+          )
+          .join("");
+        $("#checks").innerHTML = [
+          ["check", 1, "Resume uploaded"],
+          ["check", 1, "5 skills verified"],
+          ["circle", 0, "Add 2 projects"],
+          ["circle", 0, "Complete a mock interview"],
+        ]
+          .map(
+            ([i, d, t]) =>
+              `<li style="padding:8px 10px;background:none"><i data-lucide="${d ? "check-circle-2" : "circle"}" style="width:18px;color:${d ? "var(--ok)" : "var(--muted)"}"></i>${t}</li>`,
+          )
+          .join("");
+        const dPlus = (n) => {
+          const x = new Date();
+          x.setDate(x.getDate() + n);
+          return x.toLocaleDateString("en-IN", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+          });
+        };
+        const renderUpcoming = () => {
+          const les = skills.find((s) => s[2] === "In progress") || skills[0];
+          $("#upcoming").innerHTML = [
+            ["calendar", `Mock interview: ${R} round`, `${dPlus(3)} · 6:00 PM`],
+            ["book-open", `Lesson: ${les[1]}`, "25 min · Skills Center"],
+            ["clock", `Application deadline: ${jobs[0][1]}`, dPlus(6)],
+          ]
+            .map(
+              ([i, t, s]) =>
+                `<li><div class="ico"><i data-lucide="${i}"></i></div><div><b style="font-size:15px">${t}</b><div class="muted" style="font-size:13px">${s}</div></div></li>`,
+            )
+            .join("");
+          icons();
+        };
+
+        /* ---------- Jobs ---------- */
+        let jobs = [];
+        let jFilter = "All",
+          saved = new Set(store.get("saved", []));
+        chipBar(
+          $("#jf"),
+          ["All", "Remote", "Full-time", "Internship"],
+          "All",
+          (t) => {
+            jFilter = t;
+            renderJobs();
+          },
+        );
+        const renderJobs = () => {
+          const q = $("#jq").value.toLowerCase();
+          const r = jobs.filter(
+            (j) =>
+              (jFilter === "All" || j[2] === jFilter || j[3] === jFilter) &&
+              (j[0] + j[1] + j[7].join()).toLowerCase().includes(q),
+          );
+          $("#jcount").textContent =
+            `${r.length} of ${jobs.length} roles · sample listings with fictional companies`;
+          $("#jlist").innerHTML =
+            r
+              .map(
+                (j) =>
+                  `<div class="card hov job"><div class="logoTile" style="background:${j[6]}">${j[1][0]}</div><div><h3 style="margin:0 0 2px">${j[0]}</h3><div class="muted" style="font-size:14px">${j[1]} · ${j[2]} · ${j[4]}</div><div class="chips" style="margin-top:8px;gap:6px"><span class="tag">${j[3]}</span>${j[7].map((s) => `<span class="tag">${s}</span>`).join("")}</div></div><div class="jr row"><div class="match">${j[5]}%<small>match</small></div><button class="ibtn save" data-id="${j[0]}" aria-pressed="${saved.has(j[0])}" aria-label="Save ${j[0]}"><i data-lucide="bookmark"></i></button></div></div>`,
+              )
+              .join("") ||
+            '<div class="card">No roles match. Try another search.</div>';
+          icons();
+        };
+        $("#jq").oninput = renderJobs;
+        $("#jlist").onclick = (e) => {
+          const b = e.target.closest(".save");
+          if (!b) return;
+          const id = b.dataset.id;
+          saved.has(id) ? saved.delete(id) : saved.add(id);
+          store.set("saved", [...saved]);
+          b.setAttribute("aria-pressed", saved.has(id));
+        };
+
+        /* ---------- Resume ---------- */
+        let tpl = "modern";
+        const rv = (id) => $("#" + id).value.trim();
+        const renderResume = () => {
+          const sk = rv("rSkills")
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const ex = rv("rExp").split("\n").filter(Boolean);
+          $("#paper").className = "paper t-" + tpl;
+          $("#paper").innerHTML =
+            `<h1>${esc(rv("rName"))}</h1><div class="hd">${esc(rv("rHead"))}</div><div style="color:#667">${esc(rv("rMail"))}</div><h4>Summary</h4><p style="margin:0">${esc(rv("rSum"))}</p><h4>Skills</h4><div class="sk">${sk.map((s) => `<span>${esc(s)}</span>`).join("")}</div><h4>Experience</h4>${
+              ex.length
+                ? `<b>${esc(ex[0])}</b><ul style="margin:6px 0 0;padding-left:18px">${ex
+                    .slice(1)
+                    .map((l) => `<li>${esc(l)}</li>`)
+                    .join("")}</ul>`
+                : ""
+            }`;
+          const nums = (rv("rSum") + rv("rExp")).match(/\d+/g) || [];
+          const tips = [];
+          let s = 20;
+          if (rv("rSum").length > 80) s += 20;
+          else tips.push("Lengthen your summary");
+          if (sk.length >= 5) s += 20;
+          else tips.push("List at least 5 skills");
+          if (nums.length >= 3) s += 20;
+          else tips.push("Add numbers to show impact");
+          if (ex.length >= 3) s += 20;
+          else tips.push("Add 2+ experience bullets");
+          $("#atsRing").style.setProperty("--p", s);
+          $("#atsVal").textContent = s;
+          $("#atsTip").textContent = tips[0] || "Looks strong — ready to send";
+        };
+        $("#rForm").oninput = renderResume;
+        $$("[data-tpl]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              tpl = b.dataset.tpl;
+              $$("[data-tpl]").forEach((c) =>
+                c.setAttribute("aria-pressed", c === b),
+              );
+              renderResume();
+            }),
+        );
+        $("#rCopy").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText($("#paper").innerText);
+            $("#rCopy").lastChild.textContent = "Copied";
+          } catch (e) {
+            $("#rCopy").lastChild.textContent = "Copy blocked";
+          }
+        };
+        renderResume();
+
+        /* ---------- CareerBot ---------- */
+        const reply = (t) => {
+          if (/resume|cv/i.test(t))
+            return `Three quick wins for a ${R} resume:<ul><li>Open each bullet with a verb and end with a number.</li><li>Use the exact skill names from ${R} job posts, like ${P.t[0]} and ${P.t[1]}.</li><li>Keep it to one page while you have under 2 years of experience.</li></ul>Your Resume Studio score is the fastest way to check.`;
+          if (/interview/i.test(t))
+            return `For a fresher ${R} interview, expect ${P.iv}. Practise two STAR stories in the Interview Lab — the Technical tab has ${R} questions.`;
+          if (/skill|learn|course|missing/i.test(t))
+            return `Your biggest gaps for ${R} roles are ${P.gap}. They are next in your Skills Center queue.`;
+          if (/salary|pay|ctc|lpa|stipend/i.test(t))
+            return P.p
+              ? `Your sample ${R} listings show about ₹${P.p[1] - 1}–${P.p[2] + 2} LPA for full-time roles and ₹${P.p[0] - 8}–${P.p[0]}k a month for internships. Ranges vary by city and company, so compare current listings before you negotiate.`
+              : `Pay for ${R} roles varies a lot by city and employer. Compare 5–10 current listings to find a realistic range before you negotiate.`;
+          if (/roadmap|plan/i.test(t))
+            return done >= ms.length
+              ? `You have finished your ${R} roadmap — focus on applications now.`
+              : `You are on milestone ${done + 1} of ${ms.length}: <b>${ms[done][0]}</b>. At 8 hours a week, keep going and mark it complete when done.`;
+          return `Good question. Tell me a bit more — is this about your ${R} resume, skills, interviews or job search?`;
+        };
+        const msgs = $("#msgs");
+        const add = (who, html) => {
+          const d = document.createElement("div");
+          d.className = "msg " + who;
+          d.innerHTML = html;
+          msgs.append(d);
+          msgs.scrollTop = msgs.scrollHeight;
+        };
+        add(
+          "ai",
+          "Hi! I can help with your resume, interviews, skills or job search. What would you like to work on?",
+        );
+        const ask = (t) => {
+          if (!t.trim()) return;
+          add("me", esc(t));
+          setTimeout(() => add("ai", reply(t)), 500);
+        };
+        $("#chatForm").onsubmit = (e) => {
+          e.preventDefault();
+          ask($("#chatIn").value);
+          $("#chatIn").value = "";
+        };
+        $("#prompts").innerHTML = [
+          "How do I improve my resume?",
+          "What skills am I missing?",
+          "Expected fresher salary?",
+          "Prep me for an interview",
+        ]
+          .map((p) => `<button class="chip">${p}</button>`)
+          .join("");
+        $("#prompts").onclick = (e) => {
+          const b = e.target.closest(".chip");
+          if (b) ask(b.textContent);
+        };
+
+        /* ---------- Skills ---------- */
+        let skills = [];
+        let sF = "All";
+        chipBar(
+          $("#sf"),
+          ["All", "In progress", "Recommended", "Completed"],
+          "All",
+          (t) => {
+            sF = t;
+            renderSkills();
+          },
+        );
+        const renderSkills = () => {
+          $("#slist").innerHTML = skills
+            .filter((s) => sF === "All" || s[2] === sF)
+            .map(
+              (s) =>
+                `<div class="card hov skill"><div class="top2"><div class="ico" style="background:light-dark(#d1fae5,#0f3a2d);color:light-dark(#047857,#6ee7b7)"><i data-lucide="${s[0]}"></i></div><div><h3 style="margin:0">${s[1]}</h3><span class="lvl">${s[4]}</span></div></div><div class="bar"><i style="width:${s[3]}%;background:linear-gradient(90deg,#10b981,#3b82f6)"></i></div><div class="meta"><span>${s[5]}</span><span>${s[3]}% complete</span></div><button class="btn ${s[3] ? "" : "ghost"}" style="width:100%">${s[3] === 100 ? "Review" : s[3] ? "Continue" : "Start course"}</button></div>`,
+            )
+            .join("");
+          icons();
+        };
+
+        /* ---------- Roadmap ---------- */
+        let ms = [],
+          done = 0,
+          rk = "";
+        const renderRm = () => {
+          $("#tl").innerHTML = ms
+            .map((m, i) => {
+              const st = i < done ? "done" : i === done ? "now" : "";
+              return `<div class="card ms ${st}"><span class="dot"><i data-lucide="${st === "done" ? "check" : st === "now" ? "navigation" : "lock"}"></i></span><div class="hdr"><h3 style="margin:0">${m[0]}</h3><span class="tag">${m[1]}</span></div><p class="muted" style="margin:6px 0 ${st === "now" ? 12 : 0}px;font-size:15px">${m[2]}</p>${st === "now" ? '<button class="btn" data-done>Mark complete</button>' : ""}</div>`;
+            })
+            .join("");
+          const p = Math.round((done / ms.length) * 100);
+          $("#rmPct").textContent = p + "%";
+          $("#rmBar").style.width = p + "%";
+          $("#rmLeft").textContent =
+            done >= ms.length
+              ? "Roadmap complete — time to apply!"
+              : `${ms.length - done} milestones left`;
+          $("#dSub").textContent =
+            done >= ms.length
+              ? `You have completed your ${R} roadmap — time to apply!`
+              : `You're ${ms.length - done} milestone${ms.length - done > 1 ? "s" : ""} away from being ready for ${R} roles.`;
+          $("#botStep").textContent =
+            `Roadmap: step ${Math.min(done + 1, ms.length)} of ${ms.length}`;
+          icons();
+        };
+        $("#tl").onclick = (e) => {
+          if (e.target.closest("[data-done]")) {
+            done++;
+            store.set("rm:" + rk, done);
+            renderRm();
+            renderUpcoming();
+          }
+        };
+        $("#rmReset").onclick = () => {
+          done = 0;
+          store.set("rm:" + rk, 0);
+          renderRm();
+        };
+
+        /* ---------- Interview ---------- */
+        const qs = {
+          HR: [
+            "Tell me about yourself.",
+            "Why do you want to join our company?",
+            "Where do you see yourself in three years?",
+          ],
+          Technical: [
+            "Explain the difference between props and state in React.",
+            "How would you make a slow page load faster?",
+            "What happens when you type a URL into the browser?",
+          ],
+          Behavioural: [
+            "Describe a time you missed a deadline. What did you do?",
+            "Tell me about a conflict in a team project.",
+            "Describe a time you learned something quickly.",
+          ],
+        };
+        let cat = "HR",
+          qi = 0,
+          tLeft = 120,
+          tId = null;
+        chipBar($("#icat"), Object.keys(qs), "HR", (t) => {
+          cat = t;
+          qi = 0;
+          showQ();
+        });
+        const fmt = (s) =>
+          `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+        const stopT = () => {
+          clearInterval(tId);
+          tId = null;
+          $("#tBtn").innerHTML = '<i data-lucide="play"></i>';
+          $("#tBtn").setAttribute("aria-label", "Start timer");
+          icons();
+        };
+        const showQ = () => {
+          $("#qText").textContent = qs[cat][qi];
+          $("#iNum").textContent =
+            `${cat} · Question ${qi + 1} of ${qs[cat].length}`;
+          $("#ans").value = "";
+          stopT();
+          tLeft = 120;
+          $("#tmr").textContent = fmt(tLeft);
+          $("#rub").innerHTML =
+            '<p class="muted" style="margin:0">Write an answer and press Get feedback.</p>';
+        };
+        $("#tBtn").onclick = () => {
+          if (tId) return stopT();
+          tId = setInterval(() => {
+            tLeft--;
+            $("#tmr").textContent = fmt(Math.max(tLeft, 0));
+            if (tLeft <= 0) stopT();
+          }, 1000);
+          $("#tBtn").innerHTML = '<i data-lucide="pause"></i>';
+          $("#tBtn").setAttribute("aria-label", "Pause timer");
+          icons();
+        };
+        $("#nextQ").onclick = () => {
+          qi = (qi + 1) % qs[cat].length;
+          showQ();
+        };
+        $("#fbBtn").onclick = () => {
+          const a = $("#ans").value,
+            w = a.split(/\s+/).filter(Boolean).length;
+          const fill = (
+            a.match(/\b(um|uh|like|basically|actually|you know)\b/gi) || []
+          ).length;
+          const star = [
+            "situation",
+            "task",
+            "action",
+            "result",
+            "i ",
+            "we ",
+          ].filter((k) => a.toLowerCase().includes(k)).length;
+          const nums = (a.match(/\d+/g) || []).length;
+          const r = [
+            [
+              "Length",
+              Math.min(100, Math.round((w / 120) * 100)),
+              w < 60 ? "Aim for 90–150 words" : "Good length",
+            ],
+            [
+              "Structure",
+              Math.min(100, star * 20 + 20),
+              star < 3
+                ? "Walk through situation, action, result"
+                : "Clear structure",
+            ],
+            [
+              "Specifics",
+              Math.min(100, nums * 35 + 15),
+              nums ? "Concrete numbers help" : "Add a number or outcome",
+            ],
+            [
+              "Clarity",
+              Math.max(10, 100 - fill * 20),
+              fill
+                ? `${fill} filler word${fill > 1 ? "s" : ""} found`
+                : "No filler words",
+            ],
+          ];
+          $("#rub").innerHTML = r
+            .map(
+              ([l, v, t]) =>
+                `<div><div class="row"><b>${l}</b><span class="muted">${v}/100</span></div><div class="bar" style="margin:6px 0 4px"><i style="width:${v}%;background:linear-gradient(90deg,#8b5cf6,#3b82f6)"></i></div><span class="muted" style="font-size:13px">${t}</span></div>`,
+            )
+            .join("");
+        };
+        showQ();
+
+        /* ---------- Portfolio ---------- */
+        let mine = store.get("myprojs", []);
+        const thumbs = [
+          "linear-gradient(135deg,#6366f1,#0ea5b7)",
+          "linear-gradient(135deg,#0ea5b7,#22c55e)",
+          "linear-gradient(135deg,#f59e0b,#ec4899)",
+          "linear-gradient(135deg,#8b5cf6,#3b82f6)",
+        ];
+        const renderP = () => {
+          $("#plist").innerHTML = [...mine, ...P.pj]
+            .map(
+              (p, i) =>
+                `<div class="card hov proj"><div class="thumb" style="background:${thumbs[i % 4]}"><svg fill="none" stroke="currentColor" stroke-width="1.5"><use href="#s-frame"/></svg></div><h3>${esc(p[0])}</h3><p class="muted" style="font-size:15px">${esc(p[1])}</p><div class="chips" style="gap:6px">${p[2]
+                  .split(",")
+                  .filter((s) => s.trim())
+                  .map((t) => `<span class="tag">${esc(t.trim())}</span>`)
+                  .join("")}</div></div>`,
+            )
+            .join("");
+        };
+        $("#pForm").onsubmit = (e) => {
+          e.preventDefault();
+          mine.unshift([$("#pt").value, $("#pd").value, $("#ptg").value]);
+          store.set("myprojs", mine);
+          e.target.reset();
+          renderP();
+        };
+        const cols = ["#4f46e5", "#0ea5b7", "#16a34a", "#db2777", "#d97706"];
+        let pc = store.get("pc", "#4f46e5");
+        $("#swatches").innerHTML = cols
+          .map(
+            (c) =>
+              `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Accent ${c}" aria-pressed="${c === pc}"></button>`,
+          )
+          .join("");
+        $("#swatches").onclick = (e) => {
+          const b = e.target.closest(".sw");
+          if (!b) return;
+          pc = b.dataset.c;
+          store.set("pc", pc);
+          $("#pfHero").style.setProperty("--pc", pc);
+          $$(".sw").forEach((s) => s.setAttribute("aria-pressed", s === b));
+        };
+        $("#pfHero").style.setProperty("--pc", pc);
+
+        /* ---------- Auth: accounts (name + email only; passwords are never stored) ---------- */
+        const users = store.get("users", {});
+        for (const k in users)
+          if (typeof users[k] === "string")
+            users[k] = { name: users[k], role: "" };
+        let me = store.get("user", null);
+        if (!me || typeof me !== "object" || !me.name) me = null;
+        /* ---------- Auth: validation ---------- */
+        const pwRules = [
+          ["At least 8 characters", /.{8,}/, "8+ characters"],
+          ["One uppercase letter", /[A-Z]/, "an uppercase letter"],
+          ["One number", /\d/, "a number"],
+          ["One symbol (!@#…)", /[^A-Za-z0-9\s]/, "a symbol"],
+        ];
+        const V = {
+          name: (v) =>
+            !v.trim()
+              ? "Enter your full name"
+              : !/^[\p{L}][\p{L} .'-]{1,49}$/u.test(v.trim())
+                ? "Use letters only, 2–50 characters"
+                : v.trim().split(/\s+/).length < 2
+                  ? "Enter your first and last name"
+                  : "",
+          email: (v) =>
+            !v.trim()
+              ? "Enter your email address"
+              : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+                ? "Enter a valid email, like name@example.com"
+                : "",
+          phone: (v) => {
+            const d = v.replace(/[\s-]/g, "");
+            return !d
+              ? ""
+              : !/^(\+?91)?[6-9]\d{9}$/.test(d)
+                ? "Enter a valid 10-digit Indian mobile number"
+                : "";
+          },
+          role: (v) => {
+            const t = v.trim();
+            return !t
+              ? "Enter the role you are aiming for"
+              : t.length < 2 || t.length > 60
+                ? "Use 2–60 characters"
+                : !/\p{L}/u.test(t)
+                  ? "Include at least one letter"
+                  : /[<>"]/.test(t)
+                    ? 'Remove < > or " characters'
+                    : "";
+          },
+          loginPass: (v) =>
+            !v
+              ? "Enter your password"
+              : v.length < 8
+                ? "Password must be at least 8 characters"
+                : "",
+          pass: (v) => {
+            if (!v) return "Create a password";
+            const m = pwRules.filter((r) => !r[1].test(v));
+            return m.length ? "Add " + m.map((r) => r[2]).join(", ") : "";
+          },
+          conf: (v) =>
+            !v
+              ? "Re-enter your password"
+              : v !== $("#sPass").value
+                ? "Passwords do not match"
+                : "",
+          terms: (v, el) =>
+            el.checked ? "" : "Please accept the terms to continue",
+        };
+        const forms = {
+          loginForm: { lEmail: "email", lPass: "loginPass" },
+          signupForm: {
+            sName: "name",
+            sEmail: "email",
+            sPhone: "phone",
+            sRole: "role",
+            sPass: "pass",
+            sConf: "conf",
+            sTerms: "terms",
+          },
+        };
+        const check = (id, rule) => {
+          const el = $("#" + id),
+            msg = V[rule](el.value, el);
+          el.setAttribute("aria-invalid", !!msg);
+          el.classList.toggle(
+            "ok",
+            !msg && (el.type === "checkbox" ? el.checked : !!el.value.trim()),
+          );
+          $("#" + id + "-e").textContent = msg;
+          return !msg;
+        };
+        const showAlert = (el, kind, html) => {
+          el.className = "alert " + kind;
+          el.innerHTML = `<i data-lucide="${kind === "bad" ? "alert-circle" : "check-circle-2"}"></i><span>${html}</span>`;
+          el.hidden = false;
+          icons();
+        };
+        $("#sPass-r").innerHTML = pwRules
+          .map((r) => `<li>${r[0]}</li>`)
+          .join("");
+        const meterCols = ["#dc2626", "#f59e0b", "#3b82f6", "#16a34a"];
+        const meter = () => {
+          const v = $("#sPass").value,
+            n = pwRules.filter((r) => r[1].test(v)).length;
+          $$("#sPass-r li").forEach((li, i) =>
+            li.classList.toggle("met", pwRules[i][1].test(v)),
+          );
+          $$("#v-signup .meter i").forEach(
+            (b, i) => (b.style.background = i < n ? meterCols[n - 1] : ""),
+          );
+        };
+        $$(".eyeBtn").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const inp = $("#" + b.getAttribute("aria-controls")),
+                show = inp.type === "password";
+              inp.type = show ? "text" : "password";
+              b.setAttribute(
+                "aria-label",
+                show ? "Hide password" : "Show password",
+              );
+              b.innerHTML = `<i data-lucide="${show ? "eye-off" : "eye"}"></i>`;
+              icons();
+            }),
+        );
+        Object.entries(forms).forEach(([fid, fields]) => {
+          const f = $("#" + fid);
+          let tried = false;
+          Object.entries(fields).forEach(([id, rule]) => {
+            const el = $("#" + id);
+            el.addEventListener("blur", () => {
+              if (tried || el.value) check(id, rule);
+            });
+            el.addEventListener(
+              el.tagName === "INPUT" && el.type !== "checkbox"
+                ? "input"
+                : "change",
+              () => {
+                if (id === "sPass") {
+                  meter();
+                  if ($("#sConf").value) check("sConf", "conf");
+                }
+                if (tried || el.getAttribute("aria-invalid") === "true")
+                  check(id, rule);
+              },
+            );
+          });
+          f.addEventListener("submit", (e) => {
+            e.preventDefault();
+            tried = true;
+            const al = f.querySelector(".alert");
+            const bad = Object.entries(fields).filter(
+              ([id, rule]) => !check(id, rule),
+            );
+            if (bad.length) {
+              showAlert(
+                al,
+                "bad",
+                `Please fix ${bad.length} field${bad.length > 1 ? "s" : ""} highlighted below.`,
+              );
+              $("#" + bad[0][0]).focus();
+              return;
+            }
+            const em = (fid === "loginForm" ? $("#lEmail") : $("#sEmail")).value
+              .trim()
+              .toLowerCase();
+            if (fid === "signupForm" && users[em]) {
+              $("#sEmail").setAttribute("aria-invalid", true);
+              $("#sEmail-e").textContent = "This email is already registered";
+              showAlert(
+                al,
+                "bad",
+                'An account with this email already exists. <a href="#login">Log in instead</a>',
+              );
+              $("#sEmail").focus();
+              return;
+            }
+            if (fid === "loginForm" && !users[em]) {
+              showAlert(
+                al,
+                "bad",
+                `No account found for <b>${esc(em)}</b>. <a href="#signup">Create an account</a> first.`,
+              );
+              $("#lEmail").focus();
+              return;
+            }
+            al.hidden = true;
+            const btn = f.querySelector(".btn"),
+              orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spin"></span>${fid === "loginForm" ? "Logging in…" : "Creating account…"}`;
+            setTimeout(() => {
+              btn.disabled = false;
+              btn.innerHTML = orig;
+              if (fid === "loginForm") {
+                store.set("remEmail", $("#lRem").checked ? em : "");
+                signIn(users[em].name, em, users[em].role);
+                showAlert(
+                  al,
+                  "good",
+                  `Welcome back, ${esc(first())}! Taking you to your dashboard…`,
+                );
+              } else {
+                const nm = $("#sName").value.trim().replace(/\s+/g, " ");
+                const rl = $("#sRole").value.trim().replace(/\s+/g, " ");
+                users[em] = { name: nm, role: rl };
+                store.set("users", users);
+                signIn(nm, em, rl);
+                showAlert(
+                  al,
+                  "good",
+                  `Account created — welcome, ${esc(first())}!`,
+                );
+              }
+              setTimeout(() => {
+                f.reset();
+                tried = false;
+                $$("#" + fid + " .in").forEach((i) => {
+                  i.classList.remove("ok");
+                  i.removeAttribute("aria-invalid");
+                });
+                if (fid === "signupForm") meter();
+                al.hidden = true;
+                location.hash = "dashboard";
+              }, 1100);
+            }, 900);
+          });
+        });
+        $("#forgot").onclick = () => {
+          const al = $("#loginAlert");
+          if (check("lEmail", "email"))
+            showAlert(
+              al,
+              "good",
+              `If an account exists for <b>${esc($("#lEmail").value.trim())}</b>, a reset link will be sent to it.`,
+            );
+          else {
+            al.hidden = true;
+            $("#lEmail").focus();
+          }
+        };
+        /* ---------- Current user: name shown everywhere ---------- */
+        const greet = () => {
+          const h = new Date().getHours();
+          return h < 12
+            ? "Good morning"
+            : h < 17
+              ? "Good afternoon"
+              : "Good evening";
+        };
+        const first = () => (me ? me.name.split(" ")[0] : "");
+        const initials = (n) => {
+          const p = n.split(" ").filter(Boolean);
+          return p.length
+            ? (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase()
+            : "";
+        };
+        const applyUser = () => {
+          const n = me ? me.name : "",
+            ini = initials(n);
+          document.body.classList.toggle("authed", !!me);
+          $("#topAva").textContent = ini;
+          $("#topAva").title = n;
+          $("#topAva").setAttribute(
+            "aria-label",
+            n ? "Signed in as " + n : "Account",
+          );
+          $("#dGreet").textContent = greet() + (n ? ", " + first() : "");
+          $("#dDate").textContent = new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          });
+          $("#pfName").textContent = n || "Your name";
+          $("#pfAva").textContent = ini || "?";
+          $("#setName").value = n;
+          $("#rName").value = n;
+          $("#rMail").value = me ? me.email : "";
+          renderResume();
+          applyRole();
+          const g = $("#msgs .msg.ai");
+          if (g)
+            g.textContent = `Hi${n ? " " + first() : ""}! I can help with your ${R} resume, interviews, skills or job search. What would you like to work on?`;
+        };
+        const canon = {};
+        $$("#roleList option").forEach(
+          (o) => (canon[roleKey(o.value)] = o.value),
+        );
+        const applyRole = () => {
+          const raw = ((me && me.role) || "Frontend Developer").replace(
+            /[<>"]/g,
+            "",
+          );
+          rk = roleKey(raw);
+          known = !!ROLES[rk];
+          R = canon[rk] || titleCase(raw);
+          P = ROLES[rk] || genPack(R);
+          jobs = P.jt.map((t, i) => [
+            t,
+            cos[i],
+            where[i][0],
+            where[i][1],
+            pay(i, P.p),
+            [92, 88, 81, 76, 73, 64][i],
+            jcol[i],
+            [P.t[i % 6], P.t[(i + 2) % 6]],
+          ]);
+          renderJobs();
+          $("#dJobs").innerHTML = jobs
+            .slice(0, 3)
+            .map(
+              (j) =>
+                `<li><div class="logoTile" style="width:38px;height:38px;font-size:15px;border-radius:11px;background:${j[6]}">${j[1][0]}</div><div style="flex:1"><b style="font-size:15px">${j[0]}</b><div class="muted" style="font-size:13px">${j[1]} · ${j[2]}</div></div><b style="color:var(--ok)">${j[5]}%</b></li>`,
+            )
+            .join("");
+          skills = P.sk.map(([ic, n, pc, l, ls]) => [
+            ic,
+            n,
+            pc === 100 ? "Completed" : pc ? "In progress" : "Recommended",
+            pc,
+            l,
+            ls,
+          ]);
+          renderSkills();
+          ms = P.rm.map(([a, w, d]) => [
+            a,
+            w + " week" + (w > 1 ? "s" : ""),
+            d,
+          ]);
+          done = Math.min(store.get("rm:" + rk, 0), ms.length);
+          $("#rmTitle").textContent = "Student → " + R;
+          $("#rmSub").textContent =
+            `Six milestones, about ${P.rm.reduce((a, m) => a + m[1], 0)} weeks at 8 hours a week. Mark a step done and the next one unlocks.`;
+          $("#dRole").textContent = R;
+          $("#botRole").textContent = "Target: " + R;
+          $("#skSub").textContent =
+            `Short lessons picked for the skills ${R} job listings ask for most.`;
+          renderRm();
+          renderUpcoming();
+          qs.Technical = P.tq;
+          if (cat === "Technical") {
+            qi = 0;
+            showQ();
+          }
+          $("#rHead").value = P.h;
+          $("#rSkills").value = P.t.join(", ");
+          $("#rSum").value = P.s;
+          $("#rExp").value = P.e;
+          renderResume();
+          $("#pfTag").textContent = P.tg;
+          $("#ptg").placeholder = P.t.slice(0, 2).join(", ");
+          renderP();
+          $("#setRole").value = me ? R : "";
+          $("#roleSaved").textContent = "";
+        };
+        $("#setRole").onchange = () => {
+          const v = $("#setRole").value.trim().replace(/\s+/g, " "),
+            err = V.role(v);
+          if (!me) return;
+          if (err) {
+            $("#roleSaved").textContent = err;
+            return;
+          }
+          me.role = v;
+          users[me.email] = { name: me.name, role: v };
+          store.set("users", users);
+          store.set("user", me);
+          applyUser();
+          $("#roleSaved").textContent =
+            `Saved — your dashboard, skills, roadmap, jobs and interview questions now target ${R}.`;
+        };
+        const signIn = (name, email, role) => {
+          me = { name, email, role: role || "" };
+          store.set("user", me);
+          applyUser();
+        };
+        $("#setName").onchange = () => {
+          const n = $("#setName").value.trim().replace(/\s+/g, " ");
+          if (!me || !n) {
+            applyUser();
+            return;
+          }
+          me.name = n;
+          users[me.email] = { name: n, role: me.role || "" };
+          store.set("users", users);
+          store.set("user", me);
+          applyUser();
+        };
+        $("#logout").onclick = (e) => {
+          e.preventDefault();
+          me = null;
+          store.set("user", null);
+          applyUser();
+          location.hash = "login";
+          showAlert($("#loginAlert"), "good", "You have been logged out.");
+        };
+        applyUser();
+        const rem = store.get("remEmail", "");
+        if (rem) {
+          $("#lEmail").value = rem;
+          $("#lRem").checked = true;
+        }
+        meter();
+
+        /* ---------- Router ---------- */
+        const pages = [
+          "home",
+          "dashboard",
+          "resume",
+          "jobs",
+          "careerbot",
+          "skills",
+          "roadmap",
+          "interview",
+          "portfolio",
+          "preferences",
+          "login",
+          "signup",
+        ];
+        const go = () => {
+          let h = location.hash.slice(1);
+          let anchor = null;
+          if (h === "features" || h === "how") {
+            anchor = h;
+            h = "home";
+          }
+          if (!pages.includes(h)) h = "home";
+          if (!me && !["home", "login", "signup"].includes(h)) {
+            showAlert(
+              $("#loginAlert"),
+              "bad",
+              "Please log in or create an account to continue.",
+            );
+            location.replace("#login");
+            return;
+          }
+          $$(".view").forEach((v) =>
+            v.classList.toggle("on", v.dataset.page === h),
+          );
+          document.body.classList.toggle(
+            "home",
+            ["home", "login", "signup"].includes(h),
+          );
+          $$(".side a").forEach((a) =>
+            a.setAttribute(
+              "aria-current",
+              a.getAttribute("href") === "#" + h ? "page" : "false",
+            ),
+          );
+          if (anchor) document.getElementById(anchor).scrollIntoView();
+          else window.scrollTo(0, 0);
+        };
+        addEventListener("hashchange", go);
+        go();
+        applyTheme(initial);
+        icons();
+      }
+    </script>
+  </body>
+</html>
